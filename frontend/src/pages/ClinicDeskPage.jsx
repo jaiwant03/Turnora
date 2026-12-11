@@ -1,0 +1,629 @@
+import {
+  Building2,
+  CheckCircle2,
+  PauseCircle,
+  PlayCircle,
+  PlusCircle,
+  PowerOff,
+  Settings,
+  SkipForward,
+  UserCheck,
+  XCircle
+} from 'lucide-react';
+import { useCallback, useEffect, useState } from 'react';
+import { ConfirmModal } from '../components/ConfirmModal';
+import { EmptyState } from '../components/EmptyState';
+import { ErrorBanner } from '../components/ErrorBanner';
+import { LoadingSpinner } from '../components/LoadingSpinner';
+import { StatusBadge } from '../components/StatusBadge';
+import { useAuth } from '../context/AuthContext';
+import { useQueueSocket } from '../hooks/useQueueSocket';
+import { AppLayout } from '../layouts/AppLayout';
+import { createClinic, fetchClinics, updateClinic } from '../services/clinicService';
+import {
+  callNextPatient,
+  closeQueue,
+  createQueueSession,
+  fetchClinicQueue,
+  pauseQueue,
+  resumeQueue
+} from '../services/queueService';
+import { updateTokenStatus } from '../services/tokenService';
+import { QUEUE_STATUS, TOKEN_STATUS } from '../utils/constants';
+import { extractErrorMessage, formatTime } from '../utils/formatters';
+
+const EMPTY_CLINIC_FORM = {
+  name: '',
+  description: '',
+  address: '',
+  contactNumber: '',
+  averageServiceMinutes: 10
+};
+
+export function ClinicDeskPage() {
+  const { user } = useAuth();
+  const [clinics, setClinics] = useState([]);
+  const [selectedClinicId, setSelectedClinicId] = useState('');
+  const [queueSnapshot, setQueueSnapshot] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [actionLoading, setActionLoading] = useState(false);
+  const [error, setError] = useState('');
+  const [showClinicForm, setShowClinicForm] = useState(false);
+  const [editingClinic, setEditingClinic] = useState(false);
+  const [clinicForm, setClinicForm] = useState(EMPTY_CLINIC_FORM);
+  const [confirmCloseOpen, setConfirmCloseOpen] = useState(false);
+
+  const selectedClinic = clinics.find((c) => c._id === selectedClinicId) || null;
+
+  const loadClinics = useCallback(async () => {
+    try {
+      const list = await fetchClinics({ mine: true });
+      setClinics(list);
+      if (list.length > 0) {
+        setSelectedClinicId((prev) => (prev && list.some((c) => c._id === prev) ? prev : list[0]._id));
+      } else {
+        setShowClinicForm(true);
+      }
+    } catch (err) {
+      setError(extractErrorMessage(err, 'Failed to load your clinics.'));
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  const loadQueue = useCallback(async (clinicId) => {
+    if (!clinicId) return;
+    try {
+      const snapshot = await fetchClinicQueue(clinicId);
+      setQueueSnapshot(snapshot);
+    } catch (err) {
+      setError(extractErrorMessage(err, 'Failed to load clinic queue.'));
+    }
+  }, []);
+
+  useEffect(() => {
+    loadClinics();
+  }, [loadClinics]);
+
+  useEffect(() => {
+    if (selectedClinicId) {
+      loadQueue(selectedClinicId);
+    }
+  }, [selectedClinicId, loadQueue]);
+
+  useQueueSocket({
+    clinicId: selectedClinicId || null,
+    sessionId: queueSnapshot?.session?._id || null,
+    onEvent: () => {
+      if (selectedClinicId) {
+        loadQueue(selectedClinicId);
+      }
+    }
+  });
+
+  const handleClinicFormSubmit = async (e) => {
+    e.preventDefault();
+    setActionLoading(true);
+    setError('');
+    try {
+      const payload = {
+        ...clinicForm,
+        averageServiceMinutes: Number(clinicForm.averageServiceMinutes)
+      };
+      if (editingClinic && selectedClinic) {
+        await updateClinic(selectedClinic._id, payload);
+      } else {
+        const created = await createClinic(payload);
+        setSelectedClinicId(created._id);
+      }
+      setShowClinicForm(false);
+      setEditingClinic(false);
+      setClinicForm(EMPTY_CLINIC_FORM);
+      await loadClinics();
+      if (selectedClinicId) await loadQueue(selectedClinicId);
+    } catch (err) {
+      setError(extractErrorMessage(err, 'Failed to save clinic profile.'));
+    } finally {
+      setActionLoading(false);
+    }
+  };
+
+  const openEditClinic = () => {
+    if (!selectedClinic) return;
+    setClinicForm({
+      name: selectedClinic.name,
+      description: selectedClinic.description,
+      address: selectedClinic.address,
+      contactNumber: selectedClinic.contactNumber,
+      averageServiceMinutes: selectedClinic.averageServiceMinutes
+    });
+    setEditingClinic(true);
+    setShowClinicForm(true);
+  };
+
+  const runQueueAction = async (fn) => {
+    setActionLoading(true);
+    setError('');
+    try {
+      const updated = await fn();
+      if (updated?.snapshot) {
+        setQueueSnapshot(updated.snapshot);
+      } else if (updated?.session) {
+        setQueueSnapshot(updated);
+      } else if (selectedClinicId) {
+        await loadQueue(selectedClinicId);
+      }
+    } catch (err) {
+      setError(extractErrorMessage(err, 'Queue operation failed.'));
+    } finally {
+      setActionLoading(false);
+    }
+  };
+
+  const session = queueSnapshot?.session || null;
+  const currentToken = queueSnapshot?.currentToken || null;
+  const waitingTokens = queueSnapshot?.waitingTokens || [];
+  const recentTokens = queueSnapshot?.recentTokens || [];
+  const stats = queueSnapshot?.stats || { waitingCount: 0, completedCount: 0 };
+  const isSessionActive =
+    session && [QUEUE_STATUS.OPEN, QUEUE_STATUS.PAUSED].includes(session.status);
+
+  return (
+    <AppLayout>
+      <div className="container page-shell">
+        <div className="page-header">
+          <div>
+            <span className="badge badge-teal">Clinic Queue Desk</span>
+            <h1 style={{ fontSize: '1.85rem', marginTop: '0.4rem' }}>
+              {selectedClinic ? selectedClinic.name : `Welcome, ${user?.name}`}
+            </h1>
+            <p style={{ color: 'var(--text-secondary)', marginTop: '0.25rem' }}>
+              Operational queue desk for calling, serving, and managing daily patient flow.
+            </p>
+          </div>
+
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.65rem', alignItems: 'center' }}>
+            {clinics.length > 1 && (
+              <select
+                className="form-select"
+                value={selectedClinicId}
+                onChange={(e) => setSelectedClinicId(e.target.value)}
+                aria-label="Select clinic"
+                style={{ width: 'auto', minWidth: '200px' }}
+              >
+                {clinics.map((c) => (
+                  <option key={c._id} value={c._id}>
+                    {c.name}
+                  </option>
+                ))}
+              </select>
+            )}
+            {selectedClinic && (
+              <button type="button" className="btn btn-secondary btn-sm" onClick={openEditClinic}>
+                <Settings size={15} />
+                Clinic Settings
+              </button>
+            )}
+            <button
+              type="button"
+              className="btn btn-ghost btn-sm"
+              onClick={() => {
+                setEditingClinic(false);
+                setClinicForm(EMPTY_CLINIC_FORM);
+                setShowClinicForm((v) => !v);
+              }}
+            >
+              <PlusCircle size={15} />
+              Register Clinic
+            </button>
+          </div>
+        </div>
+
+        {error && (
+          <div style={{ marginBottom: '1.5rem' }}>
+            <ErrorBanner message={error} onDismiss={() => setError('')} />
+          </div>
+        )}
+
+        {loading ? (
+          <LoadingSpinner message="Loading clinic desk..." />
+        ) : (
+          <div style={{ display: 'grid', gap: '1.75rem' }}>
+            {/* Clinic Registration / Edit Form */}
+            {showClinicForm && (
+              <div className="card">
+                <h2 style={{ fontSize: '1.2rem', marginBottom: '1rem' }}>
+                  {editingClinic ? 'Update Clinic Profile' : 'Register Your Clinic'}
+                </h2>
+                <form onSubmit={handleClinicFormSubmit} className="form-grid">
+                  <div className="grid-2">
+                    <div className="form-field">
+                      <label className="form-label" htmlFor="clinic-name">
+                        Clinic Name
+                      </label>
+                      <input
+                        id="clinic-name"
+                        className="form-input"
+                        value={clinicForm.name}
+                        onChange={(e) => setClinicForm({ ...clinicForm, name: e.target.value })}
+                        required
+                        minLength={2}
+                        placeholder="e.g. Harborview Family Clinic"
+                      />
+                    </div>
+                    <div className="form-field">
+                      <label className="form-label" htmlFor="clinic-phone">
+                        Contact Number
+                      </label>
+                      <input
+                        id="clinic-phone"
+                        className="form-input"
+                        value={clinicForm.contactNumber}
+                        onChange={(e) =>
+                          setClinicForm({ ...clinicForm, contactNumber: e.target.value })
+                        }
+                        required
+                        minLength={7}
+                        placeholder="+1 555 234 5678"
+                      />
+                    </div>
+                  </div>
+                  <div className="grid-2">
+                    <div className="form-field">
+                      <label className="form-label" htmlFor="clinic-address">
+                        Address
+                      </label>
+                      <input
+                        id="clinic-address"
+                        className="form-input"
+                        value={clinicForm.address}
+                        onChange={(e) => setClinicForm({ ...clinicForm, address: e.target.value })}
+                        required
+                        minLength={5}
+                        placeholder="120 Main Street, Suite 4"
+                      />
+                    </div>
+                    <div className="form-field">
+                      <label className="form-label" htmlFor="clinic-avg">
+                        Average Service Duration (minutes)
+                      </label>
+                      <input
+                        id="clinic-avg"
+                        type="number"
+                        min={1}
+                        max={180}
+                        className="form-input"
+                        value={clinicForm.averageServiceMinutes}
+                        onChange={(e) =>
+                          setClinicForm({ ...clinicForm, averageServiceMinutes: e.target.value })
+                        }
+                        required
+                      />
+                    </div>
+                  </div>
+                  <div className="form-field">
+                    <label className="form-label" htmlFor="clinic-desc">
+                      Description
+                    </label>
+                    <textarea
+                      id="clinic-desc"
+                      className="form-textarea"
+                      value={clinicForm.description}
+                      onChange={(e) =>
+                        setClinicForm({ ...clinicForm, description: e.target.value })
+                      }
+                      required
+                      minLength={10}
+                      placeholder="General practice and walk-in consultations..."
+                    />
+                  </div>
+                  <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'flex-end' }}>
+                    {clinics.length > 0 && (
+                      <button
+                        type="button"
+                        className="btn btn-ghost"
+                        onClick={() => setShowClinicForm(false)}
+                      >
+                        Cancel
+                      </button>
+                    )}
+                    <button type="submit" className="btn btn-primary" disabled={actionLoading}>
+                      {actionLoading
+                        ? 'Saving...'
+                        : editingClinic
+                          ? 'Save Changes'
+                          : 'Create Clinic'}
+                    </button>
+                  </div>
+                </form>
+              </div>
+            )}
+
+            {!selectedClinic ? (
+              <EmptyState
+                icon={Building2}
+                title="Register your first clinic"
+                description="Create a clinic profile above to start opening daily queue sessions."
+              />
+            ) : (
+              <>
+                {/* Queue Session Header & Controls */}
+                <div className="card" style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '1rem' }}>
+                  <div>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
+                      <h2 style={{ fontSize: '1.15rem' }}>Daily Queue Session</h2>
+                      <StatusBadge status={session?.status || 'CLOSED'} />
+                    </div>
+                    <p style={{ color: 'var(--text-muted)', fontSize: '0.86rem', marginTop: '0.25rem' }}>
+                      {session
+                        ? `Session Date: ${session.sessionDate} • Avg Service: ${selectedClinic.averageServiceMinutes} min`
+                        : 'No queue session opened yet.'}
+                    </p>
+                  </div>
+
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.65rem' }}>
+                    {!isSessionActive ? (
+                      <button
+                        type="button"
+                        className="btn btn-primary"
+                        disabled={actionLoading}
+                        onClick={() =>
+                          runQueueAction(() => createQueueSession({ clinicId: selectedClinic._id }))
+                        }
+                      >
+                        <PlayCircle size={17} />
+                        Open Daily Queue
+                      </button>
+                    ) : (
+                      <>
+                        <button
+                          type="button"
+                          className="btn btn-primary"
+                          disabled={
+                            actionLoading ||
+                            session.status === QUEUE_STATUS.PAUSED ||
+                            Boolean(currentToken) ||
+                            waitingTokens.length === 0
+                          }
+                          onClick={() => runQueueAction(() => callNextPatient(session._id))}
+                        >
+                          <UserCheck size={17} />
+                          Call Next Patient
+                        </button>
+
+                        {session.status === QUEUE_STATUS.OPEN ? (
+                          <button
+                            type="button"
+                            className="btn btn-amber"
+                            disabled={actionLoading}
+                            onClick={() => runQueueAction(() => pauseQueue(session._id))}
+                          >
+                            <PauseCircle size={17} />
+                            Pause Queue
+                          </button>
+                        ) : (
+                          <button
+                            type="button"
+                            className="btn btn-secondary"
+                            disabled={actionLoading}
+                            onClick={() => runQueueAction(() => resumeQueue(session._id))}
+                          >
+                            <PlayCircle size={17} />
+                            Resume Queue
+                          </button>
+                        )}
+
+                        <button
+                          type="button"
+                          className="btn btn-danger"
+                          disabled={actionLoading}
+                          onClick={() => setConfirmCloseOpen(true)}
+                        >
+                          <PowerOff size={17} />
+                          Close Session
+                        </button>
+                      </>
+                    )}
+                  </div>
+                </div>
+
+                {/* Operational KPIs */}
+                <div className="grid-3">
+                  <div className="card">
+                    <div className="stat-label">Currently Active Token</div>
+                    <div className="stat-value" style={{ color: 'var(--teal-400)' }}>
+                      {currentToken ? `#${currentToken.tokenNumber}` : 'None'}
+                    </div>
+                  </div>
+                  <div className="card">
+                    <div className="stat-label">Waiting Patients</div>
+                    <div className="stat-value">{stats.waitingCount}</div>
+                  </div>
+                  <div className="card">
+                    <div className="stat-label">Completed Today</div>
+                    <div className="stat-value">{stats.completedCount}</div>
+                  </div>
+                </div>
+
+                {/* Current Active Token Control Panel */}
+                {currentToken && (
+                  <div className="card-elevated">
+                    <div
+                      style={{
+                        display: 'flex',
+                        flexWrap: 'wrap',
+                        justifyContent: 'space-between',
+                        alignItems: 'center',
+                        gap: '1rem'
+                      }}
+                    >
+                      <div>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
+                          <span style={{ fontSize: '0.86rem', color: 'var(--text-muted)' }}>
+                            Active Patient
+                          </span>
+                          <StatusBadge status={currentToken.status} />
+                        </div>
+                        <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.85rem', marginTop: '0.35rem' }}>
+                          <span className="token-number-hero" style={{ fontSize: '2.4rem' }}>
+                            #{currentToken.tokenNumber}
+                          </span>
+                          <span style={{ fontSize: '1.15rem', fontWeight: 700 }}>
+                            {currentToken.patientName || 'Patient'}
+                          </span>
+                        </div>
+                      </div>
+
+                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.65rem' }}>
+                        {currentToken.status === TOKEN_STATUS.CALLED && (
+                          <button
+                            type="button"
+                            className="btn btn-primary"
+                            disabled={actionLoading}
+                            onClick={() =>
+                              runQueueAction(() =>
+                                updateTokenStatus(currentToken._id, TOKEN_STATUS.SERVING)
+                              )
+                            }
+                          >
+                            Mark as Serving
+                          </button>
+                        )}
+                        {currentToken.status === TOKEN_STATUS.SERVING && (
+                          <button
+                            type="button"
+                            className="btn btn-primary"
+                            disabled={actionLoading}
+                            onClick={() =>
+                              runQueueAction(() =>
+                                updateTokenStatus(currentToken._id, TOKEN_STATUS.COMPLETED)
+                              )
+                            }
+                          >
+                            <CheckCircle2 size={16} />
+                            Mark Completed
+                          </button>
+                        )}
+                        <button
+                          type="button"
+                          className="btn btn-amber"
+                          disabled={actionLoading}
+                          onClick={() =>
+                            runQueueAction(() =>
+                              updateTokenStatus(currentToken._id, TOKEN_STATUS.SKIPPED)
+                            )
+                          }
+                        >
+                          <SkipForward size={16} />
+                          Skip
+                        </button>
+                        <button
+                          type="button"
+                          className="btn btn-danger"
+                          disabled={actionLoading}
+                          onClick={() =>
+                            runQueueAction(() =>
+                              updateTokenStatus(currentToken._id, TOKEN_STATUS.CANCELLED)
+                            )
+                          }
+                        >
+                          <XCircle size={16} />
+                          Cancel
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {/* Waiting & Recent Lists */}
+                <div className="grid-2">
+                  <div className="card">
+                    <h3 style={{ fontSize: '1.1rem', marginBottom: '1rem' }}>
+                      Waiting Queue ({waitingTokens.length})
+                    </h3>
+                    {waitingTokens.length === 0 ? (
+                      <EmptyState
+                        title="No waiting tokens"
+                        description="Patients who join this queue will appear here in sequential order."
+                      />
+                    ) : (
+                      <div className="queue-list">
+                        {waitingTokens.map((token, idx) => (
+                          <div key={token._id} className="queue-row">
+                            <div>
+                              <div style={{ fontWeight: 700 }}>
+                                #{token.tokenNumber} — {token.patientName || 'Patient'}
+                              </div>
+                              <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
+                                Position #{idx + 1} • Joined {formatTime(token.joinedAt)}
+                              </div>
+                            </div>
+                            <button
+                              type="button"
+                              className="btn btn-danger btn-sm"
+                              disabled={actionLoading}
+                              onClick={() =>
+                                runQueueAction(() =>
+                                  updateTokenStatus(token._id, TOKEN_STATUS.CANCELLED)
+                                )
+                              }
+                            >
+                              Cancel
+                            </button>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="card">
+                    <h3 style={{ fontSize: '1.1rem', marginBottom: '1rem' }}>
+                      Recent Processed Tokens
+                    </h3>
+                    {recentTokens.length === 0 ? (
+                      <EmptyState
+                        title="No processed tokens yet"
+                        description="Completed, skipped, and cancelled tokens appear here."
+                      />
+                    ) : (
+                      <div className="queue-list">
+                        {recentTokens.map((token) => (
+                          <div key={token._id} className="queue-row">
+                            <div>
+                              <div style={{ fontWeight: 700 }}>
+                                #{token.tokenNumber} — {token.patientName || 'Patient'}
+                              </div>
+                              <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
+                                Ended {formatTime(token.completedAt)}
+                              </div>
+                            </div>
+                            <StatusBadge status={token.status} />
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </>
+            )}
+          </div>
+        )}
+      </div>
+
+      <ConfirmModal
+        open={confirmCloseOpen}
+        title="Close Queue Session?"
+        message="Closing this session will cancel any remaining waiting tokens and stop new patients from joining."
+        confirmLabel="Close Session"
+        loading={actionLoading}
+        onConfirm={async () => {
+          setConfirmCloseOpen(false);
+          if (session) {
+            await runQueueAction(() => closeQueue(session._id));
+          }
+        }}
+        onCancel={() => setConfirmCloseOpen(false)}
+      />
+    </AppLayout>
+  );
+}
