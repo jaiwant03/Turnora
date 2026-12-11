@@ -35,3 +35,12 @@ export const env = {
     .map((origin) => origin.trim())
     .filter(Boolean)
 };
+
+const LOCAL_DEV_ORIGIN_REGEX = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
+
+export function isAllowedOrigin(origin) {
+  if (!origin) return true;
+  if (env.allowedOrigins.includes(origin)) return true;
+  if (!env.isProd && LOCAL_DEV_ORIGIN_REGEX.test(origin)) return true;
+  return false;
+}

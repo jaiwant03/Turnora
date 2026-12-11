@@ -1,5 +1,5 @@
 import jwt from 'jsonwebtoken';
-import { env } from '../config/env.js';
+import { env, isAllowedOrigin } from '../config/env.js';
 import { User } from '../models/User.js';
 import { AppError } from '../utils/AppError.js';
 import { asyncHandler } from '../utils/asyncHandler.js';
@@ -51,7 +51,7 @@ export function verifyOriginOnMutation(req, _res, next) {
   }
 
   const origin = req.headers.origin;
-  if (origin && !env.allowedOrigins.includes(origin)) {
+  if (origin && !isAllowedOrigin(origin)) {
     return next(new AppError('Cross-origin request blocked.', 403, 'CSRF_ORIGIN_MISMATCH'));
   }
 

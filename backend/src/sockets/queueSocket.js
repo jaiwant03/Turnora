@@ -1,6 +1,6 @@
 import jwt from 'jsonwebtoken';
 import { Server } from 'socket.io';
-import { env } from '../config/env.js';
+import { env, isAllowedOrigin } from '../config/env.js';
 import { Clinic } from '../models/Clinic.js';
 import { QueueSession } from '../models/QueueSession.js';
 import { User, USER_ROLES } from '../models/User.js';
@@ -23,7 +23,13 @@ function parseCookies(cookieHeader = '') {
 export function initQueueSocket(httpServer) {
   ioInstance = new Server(httpServer, {
     cors: {
-      origin: env.allowedOrigins,
+      origin(origin, callback) {
+        if (isAllowedOrigin(origin)) {
+          callback(null, true);
+        } else {
+          callback(new Error('Origin not allowed by CORS'));
+        }
+      },
       credentials: true
     }
   });
