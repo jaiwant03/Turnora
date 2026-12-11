@@ -93,8 +93,9 @@ describe('PatientDashboard', () => {
     expect(joinSpy).toHaveBeenCalledWith({ clinicId: 'c1', sessionId: 'q1' });
     await waitFor(() => {
       expect(fetchTokensSpy).toHaveBeenCalledTimes(2);
-      expect(screen.getByText('#3')).toBeInTheDocument();
+      expect(screen.getAllByText('#3')).toHaveLength(2);
       expect(screen.getByText('~20 min')).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: /Already in Queue/i })).toBeDisabled();
     });
   });
 });
