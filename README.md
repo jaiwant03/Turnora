@@ -1,66 +1,61 @@
-# TURNORA
+# 1. Project Name
 
-**Live Queue Management Platform for Modern Clinics**
+**TURNORA — Live Queue Management Platform**
 
 ---
 
-## 1. Project Overview
+## 2. Project Description
 
-TURNORA is a full-stack MERN (MongoDB, Express.js, React, Node.js) + Socket.IO web application built to eliminate unnecessary physical waiting and manual queue bottlenecks in small clinics. It connects **Patients** and **Clinic Owners / Receptionists** through live digital tokens, real-time queue synchronization, and transparent wait-time estimation backed by persistent MongoDB records.
+TURNORA is a full-stack MERN (MongoDB, Express.js, React, Node.js) + Socket.IO web application built to modernize walk-in patient queues for small clinics. It connects **Patients** and **Clinic Owners / Receptionists** using verified Google Sign-In, persistent MongoDB records, atomic digital token allocation, and real-time WebSocket updates.
 
-## 2. Real-World Problem Statement
+---
 
-Small clinics frequently manage walk-in patients using paper clipboards, verbal call-outs, or ad-hoc spreadsheets. This causes:
-- **Zero wait visibility for patients:** Patients arrive early and wait in crowded rooms without knowing how many people are ahead or when they will be called.
-- **Reception desk bottlenecks:** Staff repeatedly answer status questions, struggle to track skipped or cancelled visits, and risk calling duplicate numbers.
-- **Unstructured handoffs:** No clear lifecycle tracking from waiting → called → serving → completed.
+## 3. Problem Statement
 
-## 3. Proposed Solution
+Small clinics commonly manage walk-in patients using paper clipboards, verbal call-outs, or manual spreadsheets. This leads to:
+- **No visibility for patients:** Patients wait in crowded rooms without knowing their queue position, how many people are ahead, or their estimated wait time.
+- **Reception desk friction:** Staff repeatedly field status questions, struggle to handle skipped or cancelled visits, and risk calling duplicate numbers.
+- **Lack of structured state:** No reliable tracking across `WAITING` → `CALLED` → `SERVING` → `COMPLETED`.
 
-TURNORA replaces manual queue tracking with a structured, real-time digital workflow:
-- **Clinic Staff** register their clinic, configure average service duration, open daily queue sessions, and operate a focused Queue Desk (`Call Next`, `Start Serving`, `Mark Completed`, `Skip`, `Cancel`, `Pause`, `Resume`, `Close`).
-- **Patients** browse active clinics, join an open queue in one click, receive an atomically allocated sequential digital token, and monitor their live queue position, people ahead, and estimated wait time without refreshing the page.
+---
 
-## 4. Target Users
+## 4. Proposed Solution
 
-1. **Patients (`PATIENT`):** Individuals visiting walk-in or appointment-based clinics who want to join a queue remotely, track their turn in real time, or leave the queue if plans change.
-2. **Clinic Owners / Receptionists (`CLINIC_OWNER`):** Small clinic operators and front-desk staff who manage clinic profiles, daily queue sessions, and patient call flow.
+TURNORA replaces manual queue handling with a synchronized digital queue workflow:
+- **Clinic Owners / Receptionists (`CLINIC_OWNER`):** Register their clinic, configure average consultation duration, open daily queue sessions, and run a fast operational Queue Desk (`Call Next`, `Start Serving`, `Mark Completed`, `Skip`, `Cancel`, `Pause`, `Resume`, `Close`).
+- **Patients (`PATIENT`):** Discover active clinics, join an open queue in one click, receive a unique sequential digital token, and view live position, people ahead, and estimated wait time updates without refreshing.
 
-## 5. Main Features
+---
 
-- **Animated Brand Splash & Landing Page:** 5-second SVG/CSS logo intro shown once per browser session, followed by a responsive dark navy & teal landing page.
-- **Genuine Google Sign-In & Onboarding:** `@react-oauth/google` on the frontend with server-side Google ID token verification (`google-auth-library`) and HTTP-only JWT session cookies.
-- **Role-Based Onboarding:** First-time users choose `Patient` or `Clinic Owner`; returning users sign in directly using their persisted MongoDB role.
-- **Atomic Sequential Token Allocation:** Concurrent queue joins are serialized atomically via MongoDB `findOneAndUpdate` and protected by partial unique indexes.
-- **Strict Queue Lifecycle State Machine:** Enforces valid transitions (`WAITING`, `CALLED`, `SERVING`, `COMPLETED`, `SKIPPED`, `CANCELLED`) and prevents calling multiple patients simultaneously.
-- **Real-Time Socket.IO Synchronization:** Authenticated WebSocket rooms (`queue:<sessionId>` and `clinic:<clinicId>:staff`) update all connected clients immediately after MongoDB writes.
-- **Privacy-First Design:** Stores zero medical records or diagnoses—strictly queue operations.
+## 5. Features and Functionality
 
-## 6. Patient Workflow
+- **Animated Brand Splash & Landing Page:** 5-second SVG/CSS intro shown once per browser session (`/`), followed by a responsive dark navy & teal landing page (`/home`).
+- **Google Authentication & Onboarding:** `@react-oauth/google` sign-in (`/login`) with server-side ID token verification (`google-auth-library`), HTTP-only JWT session cookies, and first-time role selection (`/signup` / `/onboarding`).
+- **Patient Portal (`/patient`):**
+  - Search and browse registered clinics with live queue status (`OPEN`, `PAUSED`, `CLOSED`).
+  - Join an active queue and receive an atomically allocated sequential token.
+  - Monitor live queue position, people ahead, and estimated wait time (`activeAhead × averageServiceMinutes`).
+  - Leave an active queue with confirmation modal and view recent queue activity.
+- **Clinic Queue Desk (`/clinic-desk`):**
+  - Full clinic CRUD: register, edit settings, and delete clinics (blocked if an active queue session is open).
+  - Open, pause, resume, and close daily queue sessions.
+  - Call next patient, mark as serving, mark completed, skip, or cancel tokens with strict state-machine validation.
+- **Real-Time Socket.IO Sync:** Authenticated WebSocket rooms (`queue:<sessionId>` and `clinic:<clinicId>:staff`) update connected browsers immediately after MongoDB writes.
+- **Privacy-First Scope:** Stores zero medical records or clinical notes.
 
-1. Sign in with Google (`/login`) or complete first-time onboarding (`/signup` / `/onboarding`) as a **Patient**.
-2. Browse or search registered clinics on `/patient` to view address, contact number, average service duration, and active queue status (`OPEN`, `PAUSED`, `CLOSED`).
-3. Click **Join Queue** on an active clinic to receive a unique sequential token (e.g., `#3`).
-4. Monitor live **Queue Position**, **People Ahead**, **Estimated Wait Time** (`activeAhead × averageServiceMinutes`), and turn alerts (`CALLED` / `SERVING`) updated via Socket.IO.
-5. Click **Leave Queue** (with confirmation modal) to cancel an active `WAITING` or `CALLED` token, or review past visits under **Recent Queue Activity**.
+---
 
-## 7. Clinic Workflow
+## 6. Technologies Used
 
-1. Sign in with Google and complete onboarding as a **Clinic Owner**.
-2. Register your clinic profile on `/clinic-desk` (name, description, address, contact number, average service minutes).
-3. Click **Open Daily Queue** to create an `OPEN` `QueueSession`.
-4. Click **Call Next Patient** to move the next `WAITING` token to `CALLED`, then **Mark as Serving** (`SERVING`), and **Mark Completed** (`COMPLETED`)—or **Skip** / **Cancel** as needed.
-5. Use **Pause Queue** / **Resume Queue** during breaks and **Close Session** at the end of the day.
-
-## 8. Technology Stack
-
-| Layer | Technologies |
+| Layer | Stack |
 | --- | --- |
 | **Frontend** | React 18.3, Vite 6.0, JavaScript, CSS3, React Router v6, Axios, Socket.IO Client 4.8, Lucide React, `@react-oauth/google` |
 | **Backend** | Node.js (v22), Express.js 4.21, MongoDB + Mongoose 8.9, Socket.IO 4.8, `google-auth-library` 9.15, `jsonwebtoken`, Helmet, CORS, `express-rate-limit`, Zod |
 | **Testing** | Vitest, Supertest, React Testing Library, `@testing-library/jest-dom`, `jsdom`, `mongodb-memory-server`, `socket.io-client` |
 
-## 9. System Architecture
+---
+
+## 7. Application Architecture
 
 ```text
 +-------------------------------------------------------------------+
@@ -68,7 +63,7 @@ TURNORA replaces manual queue tracking with a structured, real-time digital work
 |  Splash (/) -> Landing (/home) -> Login (/login) / Signup         |
 |  Patient Portal (/patient)  |  Clinic Queue Desk (/clinic-desk)   |
 +---------------+-------------------------------+-------------------+
-                | HTTPS + HTTP-Only Cookies     | Authenticated WS
+                | Axios (HTTP-Only Cookies)     | Authenticated WS
                 v                               v
 +-------------------------------------------------------------------+
 |                   Express.js + Socket.IO Server                   |
@@ -83,12 +78,15 @@ TURNORA replaces manual queue tracking with a structured, real-time digital work
 +-------------------------------------------------------------------+
 ```
 
-## 10. Project Folder Structure
+---
+
+## 8. Project Folder Structure
 
 ```text
 Turnora/
 ├── .env.example
 ├── .gitignore
+├── AI_DEVELOPMENT_EXPERIENCE.md
 ├── README.md
 ├── docs/
 │   ├── API.md
@@ -122,7 +120,7 @@ Turnora/
         ├── App.jsx
         ├── main.jsx
         ├── index.css
-        ├── components/    (ConfirmModal.jsx, EmptyState.jsx, ErrorBanner.jsx, Footer.jsx, LoadingSpinner.jsx, Navbar.jsx, ProtectedRoute.jsx, StatusBadge.jsx, TurnoraLogo.jsx)
+        ├── components/    (ConfirmModal.jsx, EmptyState.jsx, ErrorBanner.jsx, Footer.jsx, LoadingSpinner.jsx, Navbar.jsx, ProtectedRoute.jsx, StatusBadge.jsx, SuccessBanner.jsx, TurnoraLogo.jsx)
         ├── context/       (AuthContext.jsx)
         ├── hooks/         (useQueueSocket.js)
         ├── layouts/       (AppLayout.jsx)
@@ -132,173 +130,160 @@ Turnora/
         └── utils/         (constants.js, formatters.js)
 ```
 
-## 11. MongoDB Data Models
+---
 
-- **`User` (`users`):** `name`, `email` (unique), `googleId` (unique), `profileImage`, `role` (`PATIENT` | `CLINIC_OWNER`), `createdAt`, `updatedAt`.
-- **`Clinic` (`clinics`):** `name`, `description`, `address`, `contactNumber`, `ownerId` (indexed ref `User`), `averageServiceMinutes` (1–180), `isActive`, `createdAt`, `updatedAt`.
-- **`QueueSession` (`queuesessions`):** `clinicId` (ref `Clinic`), `sessionDate` (`YYYY-MM-DD`), `status` (`OPEN` | `PAUSED` | `CLOSED`), `nextTokenNumber`, `currentServingTokenId`, `createdAt`, `updatedAt`. Partial unique index on `clinicId` for `status` in `['OPEN', 'PAUSED']`.
-- **`QueueToken` (`queuetokens`):** `clinicId`, `sessionId`, `patientId`, `tokenNumber`, `status` (`WAITING` | `CALLED` | `SERVING` | `COMPLETED` | `SKIPPED` | `CANCELLED`), `joinedAt`, `calledAt`, `startedAt`, `completedAt`, `updatedAt`. Unique compound index on `(sessionId, tokenNumber)` and partial unique index on `(sessionId, patientId)` for active statuses (`WAITING`, `CALLED`, `SERVING`).
+## 9. Installation and Setup
 
-## 12. API Endpoint Documentation
+**Prerequisites:** Node.js v20+, npm v10+, MongoDB (local or MongoDB Atlas), and a Google Cloud OAuth 2.0 Web Client ID.
 
-See [docs/API.md](./docs/API.md) for full request/response schemas. Summary:
-- **Health:** `GET /api/health`
-- **Auth:** `POST /api/auth/google`, `GET /api/auth/me`, `POST /api/auth/logout`
-- **Clinics:** `GET /api/clinics`, `GET /api/clinics/:id`, `POST /api/clinics`, `PATCH /api/clinics/:id`
-- **Queues:** `POST /api/queues`, `GET /api/queues/clinic/:clinicId`, `GET /api/queues/:id`, `POST /api/queues/join`, `POST /api/queues/:id/next`, `POST /api/queues/:id/pause`, `POST /api/queues/:id/resume`, `POST /api/queues/:id/close`
-- **Tokens:** `GET /api/tokens/my`, `PATCH /api/tokens/:id/status`, `POST /api/tokens/:id/leave`
+```powershell
+# Install backend dependencies
+cd d:\Dev\Projects\Turnora\backend
+npm install
 
-## 13. Google Authentication Workflow
-
-1. Frontend renders Google Sign-In via `@react-oauth/google` (`<GoogleLogin />`).
-2. Google returns a signed ID token (`credential`), which is posted to `POST /api/auth/google`.
-3. Backend verifies the token signature and `GOOGLE_CLIENT_ID` audience via `OAuth2Client.verifyIdToken` in `backend/src/services/authService.js`.
-4. Returning users (matched by `googleId`) receive an `HttpOnly` JWT cookie (`turnora_session`) with their persisted MongoDB role.
-5. First-time users receive a 15-minute signed `onboardingToken` to select `PATIENT` or `CLINIC_OWNER` on `/onboarding` before the account is created and session cookie issued.
-
-## 14. Real-Time Socket.IO Architecture
-
-- Socket.IO handshakes authenticate the `turnora_session` HTTP-only cookie in `backend/src/sockets/queueSocket.js`.
-- Patients subscribe to `queue:<sessionId>` (sanitized snapshots without patient PII) and their personal `patient:<userId>` room.
-- Verified clinic owners subscribe to `clinic:<clinicId>:staff` (ownership-checked against `Clinic.ownerId`).
-- Events emitted after MongoDB persistence: `queue:updated`, `token:called`, `token:serving`, `token:completed`, `token:skipped`, `queue:paused`, `queue:resumed`, and `queue:closed`.
-
-## 15. Queue Business Logic
-
-- **Concurrent Join Safety:** `joinQueue` atomically increments `nextTokenNumber` on `QueueSession` via `findOneAndUpdate` and enforces per-patient active uniqueness via partial unique index.
-- **State Transitions:** `WAITING` → `CALLED` (via `POST /api/queues/:id/next` only when `OPEN` and no token is `CALLED`/`SERVING`); `CALLED` → `SERVING` | `SKIPPED` | `CANCELLED`; `SERVING` → `COMPLETED` | `SKIPPED` | `CANCELLED`. Terminal states reject further transitions.
-- **Wait-Time Estimation:** `estimatedWaitMinutes = peopleAhead × clinic.averageServiceMinutes`, where `peopleAhead` counts active tokens (`WAITING`, `CALLED`, `SERVING`) with a lower `tokenNumber`. Explicitly marked as an estimate (`isEstimate: true`).
-
-## 16. Security Implementation
-
-- `helmet` security headers (`crossOriginOpenerPolicy: same-origin-allow-popups` for Google Sign-In).
-- CORS allowlist + `verifyOriginOnMutation` CSRF origin check (allows `http://localhost:<port>` / `http://127.0.0.1:<port>` in development; strict `CLIENT_ORIGIN` in production).
-- `express-rate-limit` on `/api` (300 req/15m) and `/api/auth/google` (30 req/15m).
-- Recursive `$` / `.` key stripping (`sanitizeInput`) against NoSQL operator injection.
-- Zod validation on all request bodies and route params.
-- `HttpOnly`, `SameSite=Lax` (and `Secure` in production) JWT cookies, role-based middleware, and resource ownership checks.
-
-## 17. Installation Prerequisites
-
-- **Node.js** v20+ (verified on v22.23.2) and **npm** v10+
-- **MongoDB** (local Community Server or MongoDB Atlas URI)
-- **Google Cloud Console** OAuth 2.0 Web Client ID
-
-## 18. Installation Instructions
-
-```bash
-cd backend && npm install
-cd ../frontend && npm install
+# Install frontend dependencies
+cd d:\Dev\Projects\Turnora\frontend
+npm install
 ```
 
-## 19. Environment Variable Configuration
+### Google OAuth Setup
+1. In [Google Cloud Console](https://console.cloud.google.com/), configure your **OAuth consent screen** and create a **Web application** OAuth Client ID.
+2. Add **Authorized JavaScript origins**: `http://localhost:5173` (and `http://127.0.0.1:5173`).
+3. Add **Authorized redirect URIs** (optional): `http://localhost:5000/api/auth/google/callback`.
 
-Copy `backend/.env.example` → `backend/.env` and `frontend/.env.example` → `frontend/.env` (see root `.env.example`):
-- **Backend:** `NODE_ENV`, `PORT`, `MONGODB_URI`, `JWT_SECRET`, `JWT_EXPIRES_IN`, `COOKIE_NAME`, `CLIENT_ORIGIN`, `GOOGLE_CLIENT_ID`
-- **Frontend:** `VITE_API_BASE_URL`, `VITE_SOCKET_URL`, `VITE_GOOGLE_CLIENT_ID`
+---
 
-## 20. Google OAuth Configuration
+## 10. Environment Variables
 
-1. In [Google Cloud Console](https://console.cloud.google.com/), configure the **OAuth consent screen** and add test users if in Testing mode.
-2. Create an **OAuth client ID** (**Web application**).
-3. Add **Authorized JavaScript origins**: `http://localhost:5173` (and `http://127.0.0.1:5173`).
-4. Add **Authorized redirect URIs** (optional): `http://localhost:5000/api/auth/google/callback`.
-5. Set the Client ID in `backend/.env` (`GOOGLE_CLIENT_ID`) and `frontend/.env` (`VITE_GOOGLE_CLIENT_ID`).
+Copy `backend/.env.example` → `backend/.env` and `frontend/.env.example` → `frontend/.env` (never commit `.env` files).
 
-## 21. MongoDB Configuration
+| File | Variable | Purpose |
+| --- | --- | --- |
+| `backend/.env` | `NODE_ENV` | `development` or `production` |
+| `backend/.env` | `PORT` | Express server port (`5000`) |
+| `backend/.env` | `MONGODB_URI` | MongoDB local or Atlas connection string |
+| `backend/.env` | `JWT_SECRET` | Secret (16+ chars) for signing session cookies |
+| `backend/.env` | `JWT_EXPIRES_IN` | Session lifetime (default `7d`) |
+| `backend/.env` | `COOKIE_NAME` | HTTP-only cookie name (`turnora_session`) |
+| `backend/.env` | `CLIENT_ORIGIN` | Allowed frontend origin(s) for production CORS |
+| `backend/.env` | `GOOGLE_CLIENT_ID` | Google OAuth Web Client ID for ID token verification |
+| `frontend/.env` | `VITE_API_BASE_URL` | Backend REST base URL (`http://localhost:5000/api`) |
+| `frontend/.env` | `VITE_SOCKET_URL` | Backend Socket.IO URL (`http://localhost:5000`) |
+| `frontend/.env` | `VITE_GOOGLE_CLIENT_ID` | Same Google OAuth Web Client ID |
 
-Set `MONGODB_URI` in `backend/.env` to your local MongoDB instance (`mongodb://127.0.0.1:27017/turnora`) or MongoDB Atlas connection string.
+---
 
-## 22. Frontend Startup Instructions
+## 11. How to Run the Application
 
-```bash
-cd frontend
+Open two Windows PowerShell terminals:
+
+```powershell
+# Terminal 1 — Backend (http://localhost:5000)
+cd d:\Dev\Projects\Turnora\backend
+npm run dev
+
+# Terminal 2 — Frontend (http://localhost:5173)
+cd d:\Dev\Projects\Turnora\frontend
 npm run dev
 ```
-Opens on `http://localhost:5173` (or next available Vite port).
 
-## 23. Backend Startup Instructions
+Verify backend health at `http://localhost:5000/api/health` and open `http://localhost:5173` in your browser.
 
-```bash
-cd backend
-npm run dev
-```
-Starts Express + Socket.IO on `http://localhost:5000` (health check: `GET /api/health`).
+---
 
-## 24. Testing Instructions
+## 12. API Documentation
 
-Detailed test documentation is in [docs/TESTING.md](./docs/TESTING.md).
+Full schemas and Socket.IO event contracts are in [docs/API.md](./docs/API.md).
 
-```bash
+| Method | Endpoint | Access | Description |
+| --- | --- | --- | --- |
+| `GET` | `/api/health` | Public | Health check (`200`) |
+| `POST` | `/api/auth/google` | Public | Verify Google ID token or complete onboarding (`200`, `401`) |
+| `GET` | `/api/auth/me` | Authenticated | Return active user from cookie (`200`, `401`) |
+| `POST` | `/api/auth/logout` | Public | Clear `turnora_session` cookie (`200`) |
+| `GET` | `/api/clinics` | Authenticated | List/search clinics with active queue summary (`200`) |
+| `GET` | `/api/clinics/:id` | Authenticated | Get single clinic (`200`, `404`) |
+| `POST` | `/api/clinics` | `CLINIC_OWNER` | Register clinic (`201`, `400`, `409`) |
+| `PATCH` | `/api/clinics/:id` | Owner | Update clinic settings (`200`, `403`, `404`) |
+| `DELETE` | `/api/clinics/:id` | Owner | Delete clinic if no active queue (`200`, `403`, `409`) |
+| `POST` | `/api/queues` | `CLINIC_OWNER` | Open daily queue session (`201`, `409`) |
+| `GET` | `/api/queues/clinic/:clinicId` | Authenticated | Get active/latest clinic queue snapshot (`200`) |
+| `GET` | `/api/queues/:id` | Authenticated | Get queue snapshot by session ID (`200`, `404`) |
+| `POST` | `/api/queues/join` | `PATIENT` | Atomically join queue (`201`, `400`, `409`) |
+| `POST` | `/api/queues/:id/next` | Owner | Call next waiting patient (`200`, `400`, `409`) |
+| `POST` | `/api/queues/:id/pause` | Owner | Pause queue intake (`200`, `400`) |
+| `POST` | `/api/queues/:id/resume` | Owner | Resume paused queue (`200`, `400`) |
+| `POST` | `/api/queues/:id/close` | Owner | Close queue and cancel waiting tokens (`200`) |
+| `GET` | `/api/tokens/my` | `PATIENT` | List patient tokens with wait metrics (`200`) |
+| `PATCH` | `/api/tokens/:id/status` | Owner | Transition token status (`200`, `400`, `403`) |
+| `POST` | `/api/tokens/:id/leave` | Patient Owner | Leave `WAITING`/`CALLED` queue (`200`, `400`, `403`) |
+
+---
+
+## 13. Database Structure
+
+- **`users`:** `name`, `email` (unique), `googleId` (unique), `profileImage`, `role` (`PATIENT` | `CLINIC_OWNER`), `timestamps`.
+- **`clinics`:** `name`, `description`, `address`, `contactNumber`, `ownerId` (indexed ref `User`), `averageServiceMinutes` (1–180), `isActive`, `timestamps`.
+- **`queuesessions`:** `clinicId` (ref `Clinic`), `sessionDate` (`YYYY-MM-DD`), `status` (`OPEN` | `PAUSED` | `CLOSED`), `nextTokenNumber`, `currentServingTokenId`, `timestamps`. Partial unique index on `clinicId` where `status` in `['OPEN', 'PAUSED']`.
+- **`queuetokens`:** `clinicId`, `sessionId`, `patientId`, `tokenNumber`, `status` (`WAITING` | `CALLED` | `SERVING` | `COMPLETED` | `SKIPPED` | `CANCELLED`), `joinedAt`, `calledAt`, `startedAt`, `completedAt`, `updatedAt`. Unique `(sessionId, tokenNumber)` and partial unique `(sessionId, patientId)` for active statuses.
+
+---
+
+## 14. Testing and Validation
+
+See [docs/TESTING.md](./docs/TESTING.md) for test case details.
+
+```powershell
 # Backend integration & Socket.IO tests (isolated mongodb-memory-server)
-cd backend && npm test
+cd d:\Dev\Projects\Turnora\backend
+npm test
 
-# Frontend unit & component tests (Vitest + React Testing Library)
-cd frontend && npm test
+# Frontend component tests (Vitest + React Testing Library)
+cd d:\Dev\Projects\Turnora\frontend
+npm test
 
 # Frontend production build
-cd frontend && npm run build
+cd d:\Dev\Projects\Turnora\frontend
+npm run build
 ```
 
-## 25. Screenshots
+---
 
-Capture screenshots in `screenshots/` during live browser testing and link them below:
-- `[Pending capture]` `screenshots/splash.png` — Animated TURNORA splash screen
-- `[Pending capture]` `screenshots/landing.png` — Landing page
-- `[Pending capture]` `screenshots/patient-portal.png` — Patient live queue view
-- `[Pending capture]` `screenshots/clinic-desk.png` — Clinic Queue Desk
+## 15. Screenshots and Demonstration
 
-## 26. Demonstration Instructions
+Place real captured screenshots in `screenshots/` before final submission:
+- `[Pending capture]` `screenshots/splash-and-landing.png`
+- `[Pending capture]` `screenshots/google-onboarding.png`
+- `[Pending capture]` `screenshots/patient-portal.png`
+- `[Pending capture]` `screenshots/clinic-desk.png`
 
-1. Start backend (`cd backend && npm run dev`) and frontend (`cd frontend && npm run dev`).
-2. Open two separate browser sessions (e.g., regular window + Incognito/second profile).
-3. Sign in Session A as a **Clinic Owner**, register a clinic, and click **Open Daily Queue**.
-4. Sign in Session B as a **Patient**, search for the clinic, and click **Join Queue**.
-5. In Session A, click **Call Next Patient**, **Mark as Serving**, and **Mark Completed**; observe Session B updating live via Socket.IO without refreshing.
+### Short Demo Video Checklist
+1. **Splash & Landing:** Open `http://localhost:5173`, show the 5-second animated TURNORA splash transitioning to the landing page.
+2. **Google Sign-In & Onboarding:** Sign in with Google in Browser A as `Clinic Owner` and in Browser B (Incognito) as `Patient`.
+3. **Clinic Setup & Open Queue:** In Browser A, register a clinic, edit average service duration, and click **Open Daily Queue**.
+4. **Live Queue Join & Real-Time Sync:** In Browser B, search for the clinic, click **Join Queue**, and show the digital token, position, people ahead, and estimated wait time.
+5. **Queue Operations:** In Browser A, click **Call Next Patient** → **Mark as Serving** → **Mark Completed** (and demonstrate **Pause/Resume** or **Leave Queue**), showing Browser B updating immediately without refreshing.
+6. **Validation & Error Handling:** Show an invalid form/action error banner and mobile responsive layout.
 
-## 27. Code0 AI Development Experience & Activities
+---
 
-> **Note:** The `frigga.code0` VS Code extension is installed in the workspace environment. Because external AI agents cannot directly drive the interactive Code0 VS Code sidebar UI, the five assessment activities below are structured for manual execution inside VS Code's Code0 panel. No Code0 prompts, responses, or credit counts have been fabricated.
+## 16. Known Limitations
 
-### Original Implementation vs. Audit Verification
-- **Original Project Implementation:** Complete MERN + Socket.IO application (`backend/`, `frontend/`, `docs/`) implemented prior to this audit.
-- **Independent Verification Performed:** Live MongoDB Atlas connection ping (`{"ok":1}` on `turnora`), backend Vitest/Supertest/Socket.IO integration suite (`5` files, `19/19` tests passed), frontend Vitest/RTL suite (`4` files, `8/8` tests passed), and Vite production build (`vite build` succeeded).
-- **Code0 Assessment Activities (Run in VS Code Code0 Extension & Record Actual Outputs):**
+- Wait-time calculation (`activeAhead × averageServiceMinutes`) is an estimate, not a guaranteed appointment time.
+- Live Google OAuth requires valid `GOOGLE_CLIENT_ID` / `VITE_GOOGLE_CLIENT_ID` credentials and matching Authorized JavaScript Origins; automated backend tests mock `OAuth2Client.verifyIdToken`.
+- Two-browser Socket.IO and live Google popup flows are verified manually (no Playwright/Cypress E2E suite).
 
-1. **Activity 1 — Project Understanding:** Ask Code0 to analyze `backend/src/app.js`, `backend/src/routes/`, and `frontend/src/App.jsx`.
-   - *Prompt Used:* `[Paste actual Code0 prompt]`
-   - *Code0 Response Summary:* `[Paste actual Code0 response]`
-   - *Independent Verification:* Verified route mounting, middleware order, and React Router protection in source files.
-2. **Activity 2 — Authentication Review:** Ask Code0 to review `backend/src/services/authService.js` and `backend/src/middleware/auth.js`.
-   - *Prompt Used:* `[Paste actual Code0 prompt]`
-   - *Code0 Response Summary:* `[Paste actual Code0 response]`
-   - *Independent Verification:* Verified via `backend/tests/auth.test.js` (with mocked `OAuth2Client.verifyIdToken`).
-3. **Activity 3 — Database & API Review:** Ask Code0 to inspect `backend/src/models/*.js` and `backend/src/services/queueService.js`.
-   - *Prompt Used:* `[Paste actual Code0 prompt]`
-   - *Code0 Response Summary:* `[Paste actual Code0 response]`
-   - *Independent Verification:* Verified atomic token allocation and indexes via `queues.test.js` and `tokens.test.js`.
-4. **Activity 4 — Real-Time Functionality Review:** Ask Code0 to review `backend/src/sockets/queueSocket.js` and `frontend/src/hooks/useQueueSocket.js`.
-   - *Prompt Used:* `[Paste actual Code0 prompt]`
-   - *Code0 Response Summary:* `[Paste actual Code0 response]`
-   - *Independent Verification:* Verified via `socket.test.js`; two-browser live session walkthrough remains manual.
-5. **Activity 5 — Testing & Debugging Review:** Ask Code0 to review `backend/tests/` and `frontend/src/tests/` for edge cases.
-   - *Prompt Used:* `[Paste actual Code0 prompt]`
-   - *Code0 Response Summary:* `[Paste actual Code0 response]`
-   - *Independent Verification:* Executed `npm test` in both `backend/` and `frontend/` and `npm run build` in `frontend/`.
+---
 
-## 28. Independent Verification Details
+## 17. Future Enhancements
 
-- **Live MongoDB Atlas Ping:** Verified `connectDB()` and `db.admin().ping()` returned `{"ok":1}` on database `turnora`.
-- **Backend Integration & Socket.IO Tests:** Executed `cd backend && npm test` against isolated `mongodb-memory-server` — **5/5 files, 19/19 tests passed**.
-- **Frontend Component Tests & Build:** Executed `cd frontend && npm test` (**4/4 files, 8/8 tests passed**) and `cd frontend && npm run build` (**succeeded**).
+- SMS / email / Web Push turn-reminder notifications.
+- Multi-counter / multi-doctor queues per clinic.
+- Automated Playwright end-to-end browser test suite.
+- Daily queue throughput export (CSV) for clinic owners.
 
-## 29. Known Limitations
+---
 
-- Estimated wait times (`activeAhead × averageServiceMinutes`) are estimates, not guaranteed appointment times.
-- Live Google OAuth requires valid `GOOGLE_CLIENT_ID` / `VITE_GOOGLE_CLIENT_ID` and matching Authorized JavaScript Origins in Google Cloud Console; automated backend tests mock `OAuth2Client.verifyIdToken`.
-- No automated E2E Playwright/Cypress browser suite is configured; two-browser Socket.IO and Google OAuth popup flows require manual verification.
-- In `development` mode, `isAllowedOrigin` permits any `http://localhost:<port>` or `http://127.0.0.1:<port>` origin; `production` strictly enforces `CLIENT_ORIGIN`.
+## 18. AI Development Experience
 
-## 30. Assessment Compliance Summary
-
-All core MERN, MongoDB, Express, React, Socket.IO, security, and testing components are implemented and verified at the code and automated-test level. Remaining manual items for final submission are: capturing Code0 extension prompts/responses/screenshots in VS Code, capturing live app screenshots in `screenshots/`, and verifying live Google OAuth + two-browser Socket.IO in a browser.
+See [AI_DEVELOPMENT_EXPERIENCE.md](./AI_DEVELOPMENT_EXPERIENCE.md) for the complete, factual activity log separating **Antigravity** implementation/audit work from manual **Code0** (`frigga.code0`) VS Code extension activities.
