@@ -7,6 +7,7 @@ import {
   PowerOff,
   Settings,
   SkipForward,
+  Trash2,
   UserCheck,
   XCircle
 } from 'lucide-react';
@@ -16,10 +17,11 @@ import { EmptyState } from '../components/EmptyState';
 import { ErrorBanner } from '../components/ErrorBanner';
 import { LoadingSpinner } from '../components/LoadingSpinner';
 import { StatusBadge } from '../components/StatusBadge';
+import { SuccessBanner } from '../components/SuccessBanner';
 import { useAuth } from '../context/AuthContext';
 import { useQueueSocket } from '../hooks/useQueueSocket';
 import { AppLayout } from '../layouts/AppLayout';
-import { createClinic, fetchClinics, updateClinic } from '../services/clinicService';
+import { createClinic, deleteClinic, fetchClinics, updateClinic } from '../services/clinicService';
 import {
   callNextPatient,
   closeQueue,
@@ -48,10 +50,12 @@ export function ClinicDeskPage() {
   const [loading, setLoading] = useState(true);
   const [actionLoading, setActionLoading] = useState(false);
   const [error, setError] = useState('');
+  const [successMessage, setSuccessMessage] = useState('');
   const [showClinicForm, setShowClinicForm] = useState(false);
   const [editingClinic, setEditingClinic] = useState(false);
   const [clinicForm, setClinicForm] = useState(EMPTY_CLINIC_FORM);
   const [confirmCloseOpen, setConfirmCloseOpen] = useState(false);
+  const [confirmDeleteOpen, setConfirmDeleteOpen] = useState(false);
 
   const selectedClinic = clinics.find((c) => c._id === selectedClinicId) || null;
 
@@ -105,6 +109,7 @@ export function ClinicDeskPage() {
     e.preventDefault();
     setActionLoading(true);
     setError('');
+    setSuccessMessage('');
     try {
       const payload = {
         ...clinicForm,
@@ -112,9 +117,11 @@ export function ClinicDeskPage() {
       };
       if (editingClinic && selectedClinic) {
         await updateClinic(selectedClinic._id, payload);
+        setSuccessMessage('Clinic profile updated.');
       } else {
         const created = await createClinic(payload);
         setSelectedClinicId(created._id);
+        setSuccessMessage(`Clinic "${created.name}" registered.`);
       }
       setShowClinicForm(false);
       setEditingClinic(false);
@@ -123,6 +130,26 @@ export function ClinicDeskPage() {
       if (selectedClinicId) await loadQueue(selectedClinicId);
     } catch (err) {
       setError(extractErrorMessage(err, 'Failed to save clinic profile.'));
+    } finally {
+      setActionLoading(false);
+    }
+  };
+
+  const handleDeleteClinic = async () => {
+    if (!selectedClinic) return;
+    setActionLoading(true);
+    setError('');
+    setSuccessMessage('');
+    try {
+      await deleteClinic(selectedClinic._id);
+      setConfirmDeleteOpen(false);
+      setQueueSnapshot(null);
+      setSelectedClinicId('');
+      setSuccessMessage(`Clinic "${selectedClinic.name}" deleted.`);
+      await loadClinics();
+    } catch (err) {
+      setConfirmDeleteOpen(false);
+      setError(extractErrorMessage(err, 'Failed to delete clinic.'));
     } finally {
       setActionLoading(false);
     }
@@ -141,9 +168,10 @@ export function ClinicDeskPage() {
     setShowClinicForm(true);
   };
 
-  const runQueueAction = async (fn) => {
+  const runQueueAction = async (fn, okMsg = '') => {
     setActionLoading(true);
     setError('');
+    setSuccessMessage('');
     try {
       const updated = await fn();
       if (updated?.snapshot) {
@@ -152,6 +180,9 @@ export function ClinicDeskPage() {
         setQueueSnapshot(updated);
       } else if (selectedClinicId) {
         await loadQueue(selectedClinicId);
+      }
+      if (okMsg) {
+        setSuccessMessage(okMsg);
       }
     } catch (err) {
       setError(extractErrorMessage(err, 'Queue operation failed.'));
@@ -199,10 +230,22 @@ export function ClinicDeskPage() {
               </select>
             )}
             {selectedClinic && (
-              <button type="button" className="btn btn-secondary btn-sm" onClick={openEditClinic}>
-                <Settings size={15} />
-                Clinic Settings
-              </button>
+              <>
+                <button type="button" className="btn btn-secondary btn-sm" onClick={openEditClinic}>
+                  <Settings size={15} />
+                  Clinic Settings
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-danger btn-sm"
+                  onClick={() => setConfirmDeleteOpen(true)}
+                  disabled={isSessionActive || actionLoading}
+                  title={isSessionActive ? 'Close active queue before deleting clinic' : 'Delete clinic'}
+                >
+                  <Trash2 size={15} />
+                  Delete Clinic
+                </button>
+              </>
             )}
             <button
               type="button"
@@ -222,6 +265,12 @@ export function ClinicDeskPage() {
         {error && (
           <div style={{ marginBottom: '1.5rem' }}>
             <ErrorBanner message={error} onDismiss={() => setError('')} />
+          </div>
+        )}
+
+        {successMessage && (
+          <div style={{ marginBottom: '1.5rem' }}>
+            <SuccessBanner message={successMessage} onDismiss={() => setSuccessMessage('')} />
           </div>
         )}
 
@@ -619,10 +668,24 @@ export function ClinicDeskPage() {
         onConfirm={async () => {
           setConfirmCloseOpen(false);
           if (session) {
-            await runQueueAction(() => closeQueue(session._id));
+            await runQueueAction(() => closeQueue(session._id), 'Queue session closed.');
           }
         }}
         onCancel={() => setConfirmCloseOpen(false)}
+      />
+
+      <ConfirmModal
+        open={confirmDeleteOpen}
+        title="Delete Clinic?"
+        message={
+          selectedClinic
+            ? `Are you sure you want to permanently delete "${selectedClinic.name}" and its closed queue history?`
+            : ''
+        }
+        confirmLabel="Delete Clinic"
+        loading={actionLoading}
+        onConfirm={handleDeleteClinic}
+        onCancel={() => setConfirmDeleteOpen(false)}
       />
     </AppLayout>
   );
