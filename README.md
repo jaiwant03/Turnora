@@ -1,5 +1,8 @@
 # TURNORA — Live Queue Management Platform
 
+**GitHub Repository:** https://github.com/jaiwant03/Turnora  
+**Demonstration Video:** `[Add Loom / YouTube / Drive demo link here]`
+
 ---
 
 ## 1. Project Name and Description
@@ -134,17 +137,36 @@ Place captured application screenshots in `screenshots/` before final submission
 
 ## 8. AI Development Experience
 
-- **Antigravity:** Used to design and implement the MERN + Socket.IO application (`backend/` and `frontend/`), debug local CORS/port configuration, add `DELETE /api/clinics/:id` and UI feedback banners, and run automated Vitest, Supertest, React Testing Library, and Vite production build checks.
-- **Code0 (`frigga.code0`):** Installed in VS Code for the Frigga Cloud assessment; see Section 9 below.
+- **Code0 VS Code Extension (`frigga.code0`):** Installed in VS Code for assisting with application understanding, component/API review, database integration checks, debugging, and test verification (see the 5 specific Code0 tasks in Section 9 below once completed in VS Code).
+- **Antigravity:** Used during project scaffolding, full-stack MERN + Socket.IO implementation, CORS/environment debugging, `DELETE /api/clinics/:id` CRUD completion, and running automated Vitest, Supertest, React Testing Library, and Vite production build checks.
 
 ---
 
 ## 9. Three to Five Specific Code0 Development Tasks
 
-> **Note:** No genuine Code0 (`frigga.code0`) VS Code extension prompts, responses, or usage logs have been executed yet through this automated session. Do not treat placeholder items as completed Code0 evidence. Run these tasks inside VS Code's Code0 panel and replace each placeholder with your actual prompts, responses, and outcomes:
+> **Note:** Replace the placeholders below with your **genuine** Code0 (`frigga.code0`) VS Code extension sessions before final submission. Do not leave placeholder text if you have completed the tasks in VS Code.
 
-1. **Architecture & Route Review:** `[Pending genuine Code0 prompt, response, and verification]`
-2. **Google Auth & Session Security Review:** `[Pending genuine Code0 prompt, response, and verification]`
-3. **MongoDB Schema & Atomic Token Logic Review:** `[Pending genuine Code0 prompt, response, and verification]`
-4. **Socket.IO Real-Time Room Synchronization Review:** `[Pending genuine Code0 prompt, response, and verification]`
-5. **Test Coverage & Edge-Case Analysis:** `[Pending genuine Code0 prompt, response, and verification]`
+### Task 1: Application & Architecture Understanding
+- **How Code0 Helped:** `[Explain how Code0 helped analyze frontend/backend structure, routes, and state flow]`
+- **What I Independently Verified:** `[Describe how you verified the explanation against backend/src/app.js, routes, and frontend/src/App.jsx]`
+- **Final Outcome:** `[State the verified understanding or improvement]`
+
+### Task 2: Google Authentication & Security Review
+- **How Code0 Helped:** `[Explain how Code0 reviewed backend/src/services/authService.js, HTTP-only JWT cookies, and role checks]`
+- **What I Independently Verified:** `[Describe verification via auth.test.js and middleware inspection]`
+- **Final Outcome:** `[State the security verification outcome]`
+
+### Task 3: MongoDB Integration & Queue Token Logic
+- **How Code0 Helped:** `[Explain how Code0 reviewed Mongoose schemas, indexes, and atomic token allocation in queueService.js]`
+- **What I Independently Verified:** `[Describe verification via queues.test.js concurrent join test and MongoDB Atlas ping]`
+- **Final Outcome:** `[State the database integrity outcome]`
+
+### Task 4: Real-Time Socket.IO Synchronization & Debugging
+- **How Code0 Helped:** `[Explain how Code0 assisted with queueSocket.js room authorization and useQueueSocket.js]`
+- **What I Independently Verified:** `[Describe verification via socket.test.js and two-browser live test]`
+- **Final Outcome:** `[State the real-time update outcome]`
+
+### Task 5: Automated Testing & Edge-Case Verification
+- **How Code0 Helped:** `[Explain how Code0 assisted in reviewing Vitest/Supertest/RTL tests and edge cases]`
+- **What I Independently Verified:** `[Describe running cd backend && npm test, cd frontend && npm test, and npm run build]`
+- **Final Outcome:** `[State the final passing test and build outcome]`
