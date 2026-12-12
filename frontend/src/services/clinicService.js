@@ -19,3 +19,8 @@ export async function updateClinic(id, payload) {
   const { data } = await api.patch(`/clinics/${id}`, payload);
   return data.data.clinic;
 }
+
+export async function deleteClinic(id) {
+  const { data } = await api.delete(`/clinics/${id}`);
+  return data.data;
+}

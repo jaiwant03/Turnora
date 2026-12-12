@@ -5,6 +5,7 @@ import { EmptyState } from '../components/EmptyState';
 import { ErrorBanner } from '../components/ErrorBanner';
 import { LoadingSpinner } from '../components/LoadingSpinner';
 import { StatusBadge } from '../components/StatusBadge';
+import { SuccessBanner } from '../components/SuccessBanner';
 import { useAuth } from '../context/AuthContext';
 import { useQueueSocket } from '../hooks/useQueueSocket';
 import { AppLayout } from '../layouts/AppLayout';
@@ -24,6 +25,7 @@ export function PatientDashboard() {
   const [loading, setLoading] = useState(true);
   const [actionLoading, setActionLoading] = useState(false);
   const [error, setError] = useState('');
+  const [successMessage, setSuccessMessage] = useState('');
   const [leaveTarget, setLeaveTarget] = useState(null);
 
   const loadData = useCallback(async (searchQuery = '') => {
@@ -74,11 +76,13 @@ export function PatientDashboard() {
     if (!clinic.activeQueue?._id) return;
     setActionLoading(true);
     setError('');
+    setSuccessMessage('');
     try {
-      await joinQueue({
+      const joined = await joinQueue({
         clinicId: clinic._id,
         sessionId: clinic.activeQueue._id
       });
+      setSuccessMessage(`Joined ${clinic.name} queue with Token #${joined.token.tokenNumber}.`);
       await loadData(search);
     } catch (err) {
       setError(extractErrorMessage(err, 'Unable to join this queue.'));
@@ -91,8 +95,10 @@ export function PatientDashboard() {
     if (!leaveTarget) return;
     setActionLoading(true);
     setError('');
+    setSuccessMessage('');
     try {
       await leaveQueue(leaveTarget._id);
+      setSuccessMessage(`Cancelled Token #${leaveTarget.tokenNumber} and left the queue.`);
       setLeaveTarget(null);
       await loadData(search);
     } catch (err) {
@@ -129,6 +135,12 @@ export function PatientDashboard() {
         {error && (
           <div style={{ marginBottom: '1.5rem' }}>
             <ErrorBanner message={error} onDismiss={() => setError('')} />
+          </div>
+        )}
+
+        {successMessage && (
+          <div style={{ marginBottom: '1.5rem' }}>
+            <SuccessBanner message={successMessage} onDismiss={() => setSuccessMessage('')} />
           </div>
         )}
 

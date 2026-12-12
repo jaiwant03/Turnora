@@ -49,8 +49,7 @@ export function Navbar() {
               <span
                 style={{
                   fontSize: '0.86rem',
-                  color: 'var(--text-secondary)',
-                  display: 'none'
+                  color: 'var(--text-secondary)'
                 }}
               >
                 {user.name}
