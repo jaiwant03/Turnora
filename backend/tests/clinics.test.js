@@ -92,4 +92,35 @@ describe('Clinics API', () => {
 
     expect(patchRes.status).toBe(403);
   });
+
+  it('allows owner to delete a clinic with no active queue and blocks non-owner delete', async () => {
+    const owner1 = await createAuthenticatedUser({ role: USER_ROLES.CLINIC_OWNER });
+    const owner2 = await createAuthenticatedUser({ role: USER_ROLES.CLINIC_OWNER });
+
+    const createRes = await request(app).post('/api/clinics').set('Cookie', owner1.cookie).send({
+      name: 'Disposable Clinic',
+      description: 'Clinic created to verify delete CRUD.',
+      address: '99 Delete Ave',
+      contactNumber: '555-9988',
+      averageServiceMinutes: 10
+    });
+
+    const clinicId = createRes.body.data.clinic._id;
+
+    const forbiddenDelete = await request(app)
+      .delete(`/api/clinics/${clinicId}`)
+      .set('Cookie', owner2.cookie);
+    expect(forbiddenDelete.status).toBe(403);
+
+    const deleteRes = await request(app)
+      .delete(`/api/clinics/${clinicId}`)
+      .set('Cookie', owner1.cookie);
+    expect(deleteRes.status).toBe(200);
+    expect(deleteRes.body.data.deletedId).toBe(clinicId);
+
+    const getRes = await request(app)
+      .get(`/api/clinics/${clinicId}`)
+      .set('Cookie', owner1.cookie);
+    expect(getRes.status).toBe(404);
+  });
 });

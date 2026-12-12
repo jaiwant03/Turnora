@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import {
   createClinic,
+  deleteClinic,
   getClinicById,
   listClinics,
   updateClinic
@@ -27,6 +28,12 @@ router.patch(
   validate(clinicIdParamSchema, 'params'),
   validate(updateClinicSchema),
   updateClinic
+);
+router.delete(
+  '/:id',
+  requireRole(USER_ROLES.CLINIC_OWNER),
+  validate(clinicIdParamSchema, 'params'),
+  deleteClinic
 );
 
 export default router;

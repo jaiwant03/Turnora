@@ -45,3 +45,11 @@ export const updateClinic = asyncHandler(async (req, res) => {
     data: { clinic }
   });
 });
+
+export const deleteClinic = asyncHandler(async (req, res) => {
+  const result = await clinicService.deleteClinic(req.params.id, req.user._id);
+  return sendSuccess(res, {
+    message: 'Clinic deleted successfully.',
+    data: result
+  });
+});

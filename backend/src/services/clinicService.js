@@ -113,3 +113,32 @@ export async function updateClinic(clinicId, ownerId, data) {
   await clinic.save();
   return clinic;
 }
+
+export async function deleteClinic(clinicId, ownerId) {
+  const clinic = await Clinic.findById(clinicId);
+  if (!clinic) {
+    throw new AppError('Clinic not found.', 404, 'CLINIC_NOT_FOUND');
+  }
+
+  if (clinic.ownerId.toString() !== ownerId.toString()) {
+    throw new AppError('You are not authorized to delete this clinic.', 403, 'FORBIDDEN');
+  }
+
+  const activeSession = await QueueSession.findOne({
+    clinicId: clinic._id,
+    status: { $in: [QUEUE_STATUS.OPEN, QUEUE_STATUS.PAUSED] }
+  });
+  if (activeSession) {
+    throw new AppError(
+      'Close the active queue session before deleting this clinic.',
+      409,
+      'ACTIVE_QUEUE_EXISTS'
+    );
+  }
+
+  await QueueToken.deleteMany({ clinicId: clinic._id });
+  await QueueSession.deleteMany({ clinicId: clinic._id });
+  await clinic.deleteOne();
+
+  return { deletedId: clinic._id };
+}
