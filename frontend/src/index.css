@@ -645,6 +645,65 @@ select {
   gap: 1.25rem;
 }
 
+.grid-5 {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+/* Connected Timeline */
+.timeline-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.timeline-step {
+  position: relative;
+  background: #ffffff;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  box-shadow: var(--shadow-xs);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.timeline-connector {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.timeline-dot {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--teal-primary), var(--green-secondary));
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.timeline-line {
+  flex: 1;
+  height: 2px;
+  background: linear-gradient(90deg, var(--teal-primary), var(--border-subtle));
+  border-radius: 999px;
+}
+
+.subsection-block {
+  margin-top: 2.5rem;
+  padding-top: 2.25rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
 /* Auth Split Layout */
 .auth-shell {
   padding: 2.5rem 0 4rem;
@@ -834,8 +893,14 @@ select {
   .auth-split,
   .grid-2,
   .grid-3,
-  .grid-4 {
+  .grid-4,
+  .grid-5,
+  .timeline-grid {
     grid-template-columns: 1fr;
+  }
+
+  .timeline-line {
+    display: none;
   }
 
   .hero-section {
