@@ -5,11 +5,14 @@ import {
   Building2,
   CheckCircle2,
   Clock,
-  HelpCircle,
+  EyeOff,
   Lock,
+  Radio,
   ShieldCheck,
   Smartphone,
+  Sparkles,
   Stethoscope,
+  Ticket,
   Users
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
@@ -22,30 +25,30 @@ import { AppLayout } from '../layouts/AppLayout';
 export function LandingPage() {
   return (
     <AppLayout>
-      {/* Hero Section (Full Initial Viewport) */}
+      {/* Hero Section */}
       <section className="hero-section">
         <div className="container hero-grid">
           <div>
             <span className="badge badge-teal">SMARTER CLINIC QUEUE MANAGEMENT</span>
             <h1 className="hero-title">
-              Your healthcare visit.{' '}
-              <span className="hero-accent">Without the endless wait.</span>
+              Your Time Matters.{' '}
+              <span className="hero-accent">Your Turn Is Closer.</span>
             </h1>
             <p className="hero-subtitle">
-              Skip the uncertainty of crowded waiting rooms. Join clinic queues digitally, track
-              your place in real time, and know when your turn is approaching.
+              Skip crowded waiting rooms and uncertain waiting times. Join clinic queues digitally,
+              track your position in real time, and arrive knowing when your turn is approaching.
             </p>
             <div className="hero-cta">
               <Link to="/signup" className="btn btn-primary btn-lg">
                 Get Started <ArrowRight size={18} />
               </Link>
-              <a href="#how-it-works" className="btn btn-secondary btn-lg">
-                Explore How It Works
+              <a href="#problem" className="btn btn-secondary btn-lg">
+                Discover TURNORA
               </a>
             </div>
             <p
               style={{
-                marginTop: '1.25rem',
+                marginTop: '1.2rem',
                 fontSize: '0.9rem',
                 fontWeight: 600,
                 color: 'var(--text-secondary)',
@@ -58,29 +61,29 @@ export function LandingPage() {
               Less waiting. Better experiences. More organized clinics.
             </p>
 
-            <div className="grid-3" style={{ marginTop: '1.5rem', gap: '0.85rem' }}>
+            <div className="grid-3" style={{ marginTop: '1.4rem', gap: '0.85rem' }}>
               <div className="card" style={{ padding: '0.95rem 1rem', boxShadow: 'var(--shadow-xs)' }}>
                 <div style={{ fontWeight: 700, fontSize: '0.92rem', color: 'var(--teal-primary)' }}>
-                  Atomic Tokens
+                  Digital Tokens
                 </div>
                 <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', marginTop: '0.2rem' }}>
-                  Sequential numbers with zero duplicate joins
+                  Sequential tokens without physical lines
                 </div>
               </div>
               <div className="card" style={{ padding: '0.95rem 1rem', boxShadow: 'var(--shadow-xs)' }}>
                 <div style={{ fontWeight: 700, fontSize: '0.92rem', color: 'var(--teal-primary)' }}>
-                  Live Socket.IO
+                  Live Queue Updates
                 </div>
                 <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', marginTop: '0.2rem' }}>
-                  Instant turn updates without refreshing
+                  Real-time Socket.IO status sync
                 </div>
               </div>
               <div className="card" style={{ padding: '0.95rem 1rem', boxShadow: 'var(--shadow-xs)' }}>
                 <div style={{ fontWeight: 700, fontSize: '0.92rem', color: 'var(--teal-primary)' }}>
-                  Privacy-First
+                  Estimated Waiting Times
                 </div>
                 <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', marginTop: '0.2rem' }}>
-                  Queue operations only, zero medical data
+                  Calculated from active queue pace
                 </div>
               </div>
             </div>
@@ -157,219 +160,254 @@ export function LandingPage() {
         </div>
       </section>
 
-      {/* Section A – The Problem */}
+      {/* Why TURNORA Section */}
       <section id="problem" className="section section-alt">
         <div className="container">
           <div className="section-header">
-            <span className="badge badge-amber">The Problem</span>
+            <span className="badge badge-amber">Why TURNORA</span>
             <h2 className="section-title">
-              Waiting should never be the hardest part of a clinic visit.
+              Healthcare Shouldn&apos;t Begin With Hours of Waiting.
             </h2>
             <p className="section-desc">
-              Traditional paper lists and verbal call-outs leave both patients and receptionists
-              guessing throughout the day.
+              TURNORA brings clarity, convenience and organization to every clinic visit.
             </p>
           </div>
 
           <div className="grid-4">
             <div className="card card-interactive">
               <Clock size={26} color="var(--teal-primary)" />
-              <h3 style={{ marginTop: '0.9rem', fontSize: '1.08rem' }}>Uncertain Waiting Times</h3>
+              <h3 style={{ marginTop: '0.9rem', fontSize: '1.08rem' }}>
+                Unpredictable Clinic Waiting Times
+              </h3>
               <p style={{ marginTop: '0.45rem', color: 'var(--text-secondary)', fontSize: '0.92rem' }}>
-                Patients arrive without knowing how many people are ahead or when their turn is
-                likely to arrive.
+                Patients arrive without knowing how many people are ahead or roughly how long the
+                wait will take.
               </p>
             </div>
             <div className="card card-interactive">
               <Users size={26} color="var(--teal-primary)" />
-              <h3 style={{ marginTop: '0.9rem', fontSize: '1.08rem' }}>Crowded Reception Areas</h3>
+              <h3 style={{ marginTop: '0.9rem', fontSize: '1.08rem' }}>Crowded Waiting Rooms</h3>
               <p style={{ marginTop: '0.45rem', color: 'var(--text-secondary)', fontSize: '0.92rem' }}>
-                Without live remote tracking, everyone stays packed in the waiting room at once.
+                Without digital queue tracking, everyone waits on-site in crowded reception areas
+                at the same time.
               </p>
             </div>
             <div className="card card-interactive">
               <Activity size={26} color="var(--teal-primary)" />
               <h3 style={{ marginTop: '0.9rem', fontSize: '1.08rem' }}>Manual Token Management</h3>
               <p style={{ marginTop: '0.45rem', color: 'var(--text-secondary)', fontSize: '0.92rem' }}>
-                Paper clipboards make skipped turns, walk-outs, and re-ordering error-prone.
+                Paper clipboards make skipped patients, walk-outs, and sequential calling harder to
+                coordinate.
               </p>
             </div>
             <div className="card card-interactive">
-              <HelpCircle size={26} color="var(--teal-primary)" />
-              <h3 style={{ marginTop: '0.9rem', fontSize: '1.08rem' }}>Repeated Status Questions</h3>
+              <EyeOff size={26} color="var(--teal-primary)" />
+              <h3 style={{ marginTop: '0.9rem', fontSize: '1.08rem' }}>
+                Lack of Visibility Into Queue Progress
+              </h3>
               <p style={{ marginTop: '0.45rem', color: 'var(--text-secondary)', fontSize: '0.92rem' }}>
-                Front-desk staff lose focus answering constant &ldquo;How much longer?&rdquo;
-                inquiries.
+                Patients cannot see live movement, leading to repeated questions at the reception
+                desk.
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Section B – The Solution */}
-      <section className="section">
-        <div className="container">
-          <div className="hero-grid" style={{ gap: '1.75rem', alignItems: 'center' }}>
-            <div className="hero-illustration-frame">
-              <img
-                src={patientQueueImg}
-                alt="Patient comfortably seated in a modern clinic lounge checking their live TURNORA queue card"
-                style={{ maxHeight: '440px', width: '100%', objectFit: 'contain' }}
-              />
-            </div>
-            <div>
-              <span className="badge badge-teal">The Solution</span>
-              <h2 className="section-title">A smarter way to manage every turn.</h2>
-              <p className="section-desc">
-                TURNORA bridges the gap between the clinic front desk and every waiting patient.
-                Staff open a daily queue session with one click, and patients receive real-time
-                digital token updates from anywhere.
-              </p>
-              <div style={{ display: 'grid', gap: '0.85rem', marginTop: '1.35rem' }}>
-                {[
-                  'Atomic sequential token generation prevents duplicate numbers.',
-                  'Live Socket.IO sync updates patient screens without page refreshes.',
-                  'Clear estimated wait times calculated from active queue pace.'
-                ].map((point) => (
-                  <div key={point} style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
-                    <CheckCircle2 size={18} color="var(--teal-primary)" style={{ flexShrink: 0 }} />
-                    <span style={{ fontWeight: 500 }}>{point}</span>
-                  </div>
-                ))}
-              </div>
-
-              <div className="grid-2" style={{ marginTop: '1.5rem', gap: '1rem' }}>
-                <div className="card-soft" style={{ padding: '1.1rem' }}>
-                  <div style={{ fontWeight: 700, fontSize: '0.95rem', color: 'var(--green-deep)' }}>
-                    Remote Queue Access
-                  </div>
-                  <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', marginTop: '0.25rem' }}>
-                    Patients check live position and people ahead before even walking into the lobby.
-                  </p>
-                </div>
-                <div className="card-soft" style={{ padding: '1.1rem' }}>
-                  <div style={{ fontWeight: 700, fontSize: '0.95rem', color: 'var(--green-deep)' }}>
-                    Wait-Time Formula
-                  </div>
-                  <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', marginTop: '0.25rem' }}>
-                    Estimated Wait = Active Patients Ahead × Clinic Average Service Duration.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Section C – How It Works */}
-      <section id="how-it-works" className="section section-alt">
+      {/* How It Works Section */}
+      <section id="how-it-works" className="section">
         <div className="container">
           <div className="section-header">
             <span className="badge badge-teal">How It Works</span>
-            <h2 className="section-title">Three simple steps to a calmer clinic visit.</h2>
+            <h2 className="section-title">Three Simple Steps. A Better Clinic Experience.</h2>
           </div>
 
           <div className="grid-3">
             <div className="card card-interactive">
               <span className="badge badge-teal">
-                Step <AnimatedNumber value={1} />
+                STEP <AnimatedNumber value={1} />
               </span>
-              <h3 style={{ marginTop: '0.9rem', fontSize: '1.15rem' }}>Find Your Clinic</h3>
+              <h3 style={{ marginTop: '0.9rem', fontSize: '1.15rem' }}>Discover a Clinic</h3>
               <p style={{ marginTop: '0.45rem', color: 'var(--text-secondary)', fontSize: '0.94rem' }}>
-                Browse registered clinics, check their address and average service pace, and see if
-                their daily queue is open.
+                Find a participating clinic and explore its available queue.
               </p>
             </div>
             <div className="card card-interactive">
               <span className="badge badge-teal">
-                Step <AnimatedNumber value={2} />
+                STEP <AnimatedNumber value={2} />
               </span>
-              <h3 style={{ marginTop: '0.9rem', fontSize: '1.15rem' }}>Join Your Digital Queue</h3>
+              <h3 style={{ marginTop: '0.9rem', fontSize: '1.15rem' }}>Get Your Digital Token</h3>
               <p style={{ marginTop: '0.45rem', color: 'var(--text-secondary)', fontSize: '0.94rem' }}>
-                Tap Join Queue to receive a unique sequential token tied to your verified account.
+                Join the queue and receive your digital token.
               </p>
             </div>
             <div className="card card-interactive">
               <span className="badge badge-teal">
-                Step <AnimatedNumber value={3} />
+                STEP <AnimatedNumber value={3} />
               </span>
-              <h3 style={{ marginTop: '0.9rem', fontSize: '1.15rem' }}>Track Your Turn Live</h3>
+              <h3 style={{ marginTop: '0.9rem', fontSize: '1.15rem' }}>Follow Your Turn Live</h3>
               <p style={{ marginTop: '0.45rem', color: 'var(--text-secondary)', fontSize: '0.94rem' }}>
-                Watch people ahead and estimated wait time update live as the clinic desk calls and
-                serves each patient.
+                Track your queue position and estimated waiting time as the clinic processes
+                patients.
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Section D & E – Patient & Clinic Benefits */}
-      <section id="features" className="section">
-        <div className="container" style={{ display: 'grid', gap: '3rem' }}>
-          <div className="grid-2" style={{ alignItems: 'center' }}>
-            <div className="card-soft" style={{ padding: '2rem' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.75rem' }}>
-                <BellRing size={22} color="var(--teal-primary)" />
-                <span className="badge badge-teal">For Patients</span>
+      {/* Features Section */}
+      <section id="features" className="section section-alt">
+        <div className="container">
+          <div className="section-header">
+            <span className="badge badge-teal">Features</span>
+            <h2 className="section-title">Everything You Need for a Smarter Clinic Visit.</h2>
+          </div>
+
+          <div className="grid-3">
+            <div className="card card-interactive">
+              <Ticket size={24} color="var(--teal-primary)" />
+              <h3 style={{ marginTop: '0.85rem', fontSize: '1.08rem' }}>Digital Tokens</h3>
+              <p style={{ marginTop: '0.45rem', color: 'var(--text-secondary)', fontSize: '0.92rem' }}>
+                Receive your queue token digitally without standing in a physical line.
+              </p>
+            </div>
+            <div className="card card-interactive">
+              <Activity size={24} color="var(--teal-primary)" />
+              <h3 style={{ marginTop: '0.85rem', fontSize: '1.08rem' }}>Live Queue Tracking</h3>
+              <p style={{ marginTop: '0.45rem', color: 'var(--text-secondary)', fontSize: '0.92rem' }}>
+                Follow your queue position as the clinic processes patients.
+              </p>
+            </div>
+            <div className="card card-interactive">
+              <Clock size={24} color="var(--teal-primary)" />
+              <h3 style={{ marginTop: '0.85rem', fontSize: '1.08rem' }}>Estimated Waiting Time</h3>
+              <p style={{ marginTop: '0.45rem', color: 'var(--text-secondary)', fontSize: '0.92rem' }}>
+                Understand the approximate time remaining before your turn.
+              </p>
+            </div>
+            <div className="card card-interactive">
+              <Radio size={24} color="var(--teal-primary)" />
+              <h3 style={{ marginTop: '0.85rem', fontSize: '1.08rem' }}>Real-Time Queue Updates</h3>
+              <p style={{ marginTop: '0.45rem', color: 'var(--text-secondary)', fontSize: '0.92rem' }}>
+                Receive updated queue information through the existing real-time communication
+                implementation.
+              </p>
+            </div>
+            <div className="card card-interactive">
+              <Stethoscope size={24} color="var(--teal-primary)" />
+              <h3 style={{ marginTop: '0.85rem', fontSize: '1.08rem' }}>Smart Clinic Operations</h3>
+              <p style={{ marginTop: '0.45rem', color: 'var(--text-secondary)', fontSize: '0.92rem' }}>
+                Give clinic staff an organized interface to manage patient queues.
+              </p>
+            </div>
+            <div className="card card-interactive">
+              <Smartphone size={24} color="var(--teal-primary)" />
+              <h3 style={{ marginTop: '0.85rem', fontSize: '1.08rem' }}>
+                Simple Patient Experience
+              </h3>
+              <p style={{ marginTop: '0.45rem', color: 'var(--text-secondary)', fontSize: '0.92rem' }}>
+                Access essential queue information through an intuitive interface.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Patient and Clinic Benefits */}
+      <section className="section">
+        <div className="container" style={{ display: 'grid', gap: '2rem' }}>
+          <div className="section-header" style={{ marginBottom: '0.5rem' }}>
+            <span className="badge badge-teal">Built for Both Sides</span>
+            <h2 className="section-title">One Platform. Two Better Experiences.</h2>
+          </div>
+
+          <div className="grid-2" style={{ alignItems: 'stretch' }}>
+            <div className="card-soft" style={{ padding: '2rem', display: 'grid', gap: '1.25rem' }}>
+              <div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.65rem' }}>
+                  <BellRing size={20} color="var(--teal-primary)" />
+                  <span className="badge badge-teal">FOR PATIENTS</span>
+                </div>
+                <ul
+                  style={{
+                    listStyle: 'none',
+                    padding: 0,
+                    margin: '0.85rem 0 0',
+                    display: 'grid',
+                    gap: '0.7rem'
+                  }}
+                >
+                  {[
+                    'Join clinic queues digitally.',
+                    'View digital tokens.',
+                    'Track queue progress.',
+                    'Check estimated waiting time.',
+                    'Reduce uncertainty around clinic visits.'
+                  ].map((item) => (
+                    <li key={item} style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
+                      <CheckCircle2 size={17} color="var(--teal-primary)" style={{ flexShrink: 0 }} />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
-              <h2 className="section-title" style={{ marginTop: 0 }}>
-                Your time belongs to you.
-              </h2>
-              <ul
-                style={{
-                  listStyle: 'none',
-                  padding: 0,
-                  margin: '1.25rem 0 0',
-                  display: 'grid',
-                  gap: '0.75rem'
-                }}
-              >
-                {[
-                  'Unique digital tokens with duplicate-join protection',
-                  'Live queue position and people-ahead counter',
-                  'Transparent estimated waiting time',
-                  'Real-time turn alerts via Socket.IO',
-                  'One-tap Leave Queue anytime before your turn'
-                ].map((item) => (
-                  <li key={item} style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-                    <CheckCircle2 size={17} color="var(--teal-primary)" style={{ flexShrink: 0 }} />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
+              <img
+                src={patientQueueImg}
+                alt="Patient seated in a clinic lounge checking their digital queue token"
+                className="blend-illustration"
+                style={{ maxHeight: '260px', width: '100%', objectFit: 'contain' }}
+              />
             </div>
 
-            <div className="card" style={{ padding: '2rem' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.75rem' }}>
-                <Stethoscope size={22} color="var(--teal-primary)" />
-                <span className="badge badge-emerald">For Clinics</span>
+            <div className="card" style={{ padding: '2rem', display: 'grid', gap: '1.25rem' }}>
+              <div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.65rem' }}>
+                  <Stethoscope size={20} color="var(--teal-primary)" />
+                  <span className="badge badge-emerald">FOR CLINICS</span>
+                </div>
+                <ul
+                  style={{
+                    listStyle: 'none',
+                    padding: 0,
+                    margin: '0.85rem 0 0',
+                    display: 'grid',
+                    gap: '0.7rem'
+                  }}
+                >
+                  {[
+                    'Organize patient queues.',
+                    'Manage digital tokens.',
+                    'View waiting patients.',
+                    'Call the next patient.',
+                    'Maintain a streamlined reception workflow.'
+                  ].map((item) => (
+                    <li key={item} style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
+                      <CheckCircle2 size={17} color="var(--status-success)" style={{ flexShrink: 0 }} />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
-              <h2 className="section-title" style={{ marginTop: 0 }}>
-                Better organized clinics. Smoother patient experiences.
-              </h2>
-              <ul
-                style={{
-                  listStyle: 'none',
-                  padding: 0,
-                  margin: '1.25rem 0 0',
-                  display: 'grid',
-                  gap: '0.75rem'
-                }}
-              >
-                {[
-                  'Focused operational desk for front-desk speed',
-                  'One-click Call Next, Start Serving, Complete, and Skip',
-                  'Pause and resume queue intake during breaks',
-                  'Configurable average service duration per clinic',
-                  'Simplified daily queue sessions with automatic close cleanup'
-                ].map((item) => (
-                  <li key={item} style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-                    <CheckCircle2 size={17} color="var(--status-success)" style={{ flexShrink: 0 }} />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
+              <img
+                src={clinicDeskImg}
+                alt="Clinic staff managing digital patient tokens on a tablet"
+                className="blend-illustration"
+                style={{ maxHeight: '260px', width: '100%', objectFit: 'contain' }}
+              />
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Product Experience Section */}
+      <section className="section section-alt">
+        <div className="container" style={{ display: 'grid', gap: '1.75rem' }}>
+          <div className="section-header" style={{ marginBottom: 0 }}>
+            <span className="badge badge-teal">Product Experience</span>
+            <h2 className="section-title">Designed Around Real Clinic Workflows.</h2>
+            <p className="section-desc">
+              Illustrative previews of TURNORA&apos;s actual patient and clinic reception screens.
+            </p>
           </div>
 
           <div className="grid-4" style={{ textAlign: 'center' }}>
@@ -397,92 +435,43 @@ export function LandingPage() {
             ))}
           </div>
 
-          {/* Section F – Product Preview */}
-          <div>
-            <div className="section-header" style={{ marginBottom: '1.75rem' }}>
-              <span className="badge badge-teal">Product Preview</span>
-              <h2 className="section-title">Designed for clarity on desktop and mobile.</h2>
+          <div className="grid-4">
+            <div className="card">
+              <Building2 size={22} color="var(--teal-primary)" />
+              <h3 style={{ marginTop: '0.75rem', fontSize: '1.02rem' }}>Patient Experience</h3>
+              <p style={{ marginTop: '0.35rem', fontSize: '0.88rem', color: 'var(--text-secondary)' }}>
+                Browse registered clinics, check open queue sessions, and join with one tap.
+              </p>
             </div>
-
-            <div className="grid-4">
-              <div className="card">
-                <Smartphone size={22} color="var(--teal-primary)" />
-                <h3 style={{ marginTop: '0.75rem', fontSize: '1.02rem' }}>Patient Home</h3>
-                <p style={{ marginTop: '0.35rem', fontSize: '0.88rem', color: 'var(--text-secondary)' }}>
-                  Personalized greeting, clinic search, and instant queue status badges.
-                </p>
-              </div>
-              <div className="card">
-                <CheckCircle2 size={22} color="var(--teal-primary)" />
-                <h3 style={{ marginTop: '0.75rem', fontSize: '1.02rem' }}>Digital Token</h3>
-                <p style={{ marginTop: '0.35rem', fontSize: '0.88rem', color: 'var(--text-secondary)' }}>
-                  High-contrast token card showing #Number, people ahead, and wait estimate.
-                </p>
-              </div>
-              <div className="card">
-                <Activity size={22} color="var(--teal-primary)" />
-                <h3 style={{ marginTop: '0.75rem', fontSize: '1.02rem' }}>Live Queue Tracking</h3>
-                <p style={{ marginTop: '0.35rem', fontSize: '0.88rem', color: 'var(--text-secondary)' }}>
-                  Instant updates when the desk calls, serves, pauses, or closes a session.
-                </p>
-              </div>
-              <div className="card">
-                <Building2 size={22} color="var(--teal-primary)" />
-                <h3 style={{ marginTop: '0.75rem', fontSize: '1.02rem' }}>Receptionist Desk</h3>
-                <p style={{ marginTop: '0.35rem', fontSize: '0.88rem', color: 'var(--text-secondary)' }}>
-                  Spacious serving card, sequential waiting list, and one-tap controls.
-                </p>
-              </div>
+            <div className="card">
+              <Ticket size={22} color="var(--teal-primary)" />
+              <h3 style={{ marginTop: '0.75rem', fontSize: '1.02rem' }}>Digital Token Interface</h3>
+              <p style={{ marginTop: '0.35rem', fontSize: '0.88rem', color: 'var(--text-secondary)' }}>
+                High-contrast token card showing #Number, queue position, and estimated wait time.
+              </p>
             </div>
-
-            <div
-              style={{
-                marginTop: '1.5rem',
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-                gap: '2rem',
-                alignItems: 'center',
-                background: 'var(--bg-secondary)',
-                border: '1px solid var(--border-subtle)',
-                borderRadius: 'var(--radius-xl)',
-                padding: '1.75rem'
-              }}
-            >
-              <img
-                src={clinicDeskImg}
-                alt="Clinic coordinator managing an organized digital queue board on a tablet"
-                className="blend-illustration"
-                style={{ maxHeight: '320px' }}
-              />
-              <div>
-                <span className="badge badge-teal">Operational Focus</span>
-                <h3 style={{ fontSize: '1.45rem', marginTop: '0.75rem' }}>
-                  Built for real clinic reception workflows
-                </h3>
-                <p style={{ color: 'var(--text-secondary)', marginTop: '0.55rem', fontSize: '0.95rem' }}>
-                  No bloated analytics clutter—just the active patient, the waiting line, and fast
-                  status transitions backed by MongoDB.
-                </p>
-                <div style={{ display: 'grid', gap: '0.65rem', marginTop: '1.15rem' }}>
-                  {[
-                    'Prominent Active Patient card with Call Next, Serve, Complete, and Skip',
-                    'Sequential Waiting Queue list with real-time join updates',
-                    'One-click Pause, Resume, and Close Daily Session controls'
-                  ].map((item) => (
-                    <div key={item} style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-                      <CheckCircle2 size={17} color="var(--teal-primary)" style={{ flexShrink: 0 }} />
-                      <span style={{ fontSize: '0.92rem', fontWeight: 500 }}>{item}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
+            <div className="card">
+              <Radio size={22} color="var(--teal-primary)" />
+              <h3 style={{ marginTop: '0.75rem', fontSize: '1.02rem' }}>Live Queue Tracking</h3>
+              <p style={{ marginTop: '0.35rem', fontSize: '0.88rem', color: 'var(--text-secondary)' }}>
+                Socket.IO updates reflect called, serving, paused, or closed queue changes live.
+              </p>
+            </div>
+            <div className="card">
+              <Sparkles size={22} color="var(--teal-primary)" />
+              <h3 style={{ marginTop: '0.75rem', fontSize: '1.02rem' }}>
+                Clinic Reception Interface
+              </h3>
+              <p style={{ marginTop: '0.35rem', fontSize: '0.88rem', color: 'var(--text-secondary)' }}>
+                Operational desk for Call Next Patient, Serve, Complete, Skip, and Pause controls.
+              </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Section G – Privacy and Security */}
-      <section id="security" className="section section-alt">
+      {/* Security Section */}
+      <section id="security" className="section">
         <div className="container">
           <div className="card" style={{ padding: '2.25rem' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem', marginBottom: '1.5rem' }}>
@@ -494,46 +483,58 @@ export function LandingPage() {
                   background: 'var(--bg-soft)',
                   display: 'flex',
                   alignItems: 'center',
-                  justifyContent: 'center'
+                  justifyContent: 'center',
+                  flexShrink: 0
                 }}
               >
                 <ShieldCheck size={26} color="var(--teal-primary)" />
               </div>
               <div>
-                <h2 style={{ fontSize: '1.5rem' }}>Your information deserves care.</h2>
+                <h2 style={{ fontSize: '1.55rem' }}>Your Information Deserves Care.</h2>
                 <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem' }}>
-                  TURNORA is strictly a queue management tool — zero medical records are stored.
+                  TURNORA is built strictly for clinic queue coordination — no medical records are
+                  stored.
                 </p>
               </div>
             </div>
 
             <div className="grid-3" style={{ gap: '1.25rem' }}>
-              <div className="card-soft" style={{ padding: '1.25rem', display: 'flex', gap: '0.75rem', alignItems: 'flex-start' }}>
+              <div
+                className="card-soft"
+                style={{ padding: '1.25rem', display: 'flex', gap: '0.75rem', alignItems: 'flex-start' }}
+              >
                 <Lock size={19} color="var(--teal-primary)" style={{ marginTop: '2px', flexShrink: 0 }} />
                 <div>
-                  <strong style={{ fontSize: '0.98rem' }}>Server-Verified Google Sign-In</strong>
+                  <strong style={{ fontSize: '0.98rem' }}>Verified Google Authentication</strong>
                   <p style={{ color: 'var(--text-secondary)', fontSize: '0.88rem', marginTop: '0.3rem' }}>
                     Google ID tokens are verified on the backend and exchanged for HTTP-only JWT
                     session cookies.
                   </p>
                 </div>
               </div>
-              <div className="card-soft" style={{ padding: '1.25rem', display: 'flex', gap: '0.75rem', alignItems: 'flex-start' }}>
+              <div
+                className="card-soft"
+                style={{ padding: '1.25rem', display: 'flex', gap: '0.75rem', alignItems: 'flex-start' }}
+              >
                 <Lock size={19} color="var(--teal-primary)" style={{ marginTop: '2px', flexShrink: 0 }} />
                 <div>
-                  <strong style={{ fontSize: '0.98rem' }}>Minimal Data Scope</strong>
+                  <strong style={{ fontSize: '0.98rem' }}>Role & Ownership Access Control</strong>
                   <p style={{ color: 'var(--text-secondary)', fontSize: '0.88rem', marginTop: '0.3rem' }}>
-                    Only account identity and queue token timestamps are persisted in MongoDB.
+                    API routes and Socket.IO rooms enforce clinic ownership and restrict patients to
+                    their own tokens.
                   </p>
                 </div>
               </div>
-              <div className="card-soft" style={{ padding: '1.25rem', display: 'flex', gap: '0.75rem', alignItems: 'flex-start' }}>
+              <div
+                className="card-soft"
+                style={{ padding: '1.25rem', display: 'flex', gap: '0.75rem', alignItems: 'flex-start' }}
+              >
                 <Lock size={19} color="var(--teal-primary)" style={{ marginTop: '2px', flexShrink: 0 }} />
                 <div>
-                  <strong style={{ fontSize: '0.98rem' }}>Role & Room Authorization</strong>
+                  <strong style={{ fontSize: '0.98rem' }}>Minimal Queue-Only Data</strong>
                   <p style={{ color: 'var(--text-secondary)', fontSize: '0.88rem', marginTop: '0.3rem' }}>
-                    Socket.IO rooms and API routes enforce clinic ownership and patient token
-                    boundaries.
+                    Only basic profile identity and queue token timestamps are persisted, with Zod
+                    validation and input sanitization.
                   </p>
                 </div>
               </div>
@@ -542,8 +543,8 @@ export function LandingPage() {
         </div>
       </section>
 
-      {/* Section H – Final CTA */}
-      <section className="section">
+      {/* Final Call-To-Action Section */}
+      <section className="section section-alt">
         <div className="container">
           <div
             className="card-featured-teal"
@@ -555,12 +556,12 @@ export function LandingPage() {
               justifyItems: 'center'
             }}
           >
-            <h2 style={{ fontSize: 'clamp(1.6rem, 3vw, 2.25rem)', color: '#FFFFFF' }}>
-              Make your next clinic visit a little easier.
+            <h2 style={{ fontSize: 'clamp(1.7rem, 3vw, 2.35rem)', color: '#FFFFFF' }}>
+              Less Waiting. More Living.
             </h2>
-            <p style={{ maxWidth: '50ch', opacity: 0.92 }}>
-              Join as a patient to track your turn live, or register your clinic to streamline
-              daily check-ins.
+            <p style={{ maxWidth: '52ch', opacity: 0.94 }}>
+              A better clinic experience starts with a smarter queue. Discover a simpler way to
+              manage your next visit with TURNORA.
             </p>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.85rem', marginTop: '0.5rem' }}>
               <Link
@@ -568,7 +569,7 @@ export function LandingPage() {
                 className="btn btn-lg"
                 style={{ background: '#FFFFFF', color: 'var(--green-deep)' }}
               >
-                Get Started <ArrowRight size={18} />
+                Get Started Today <ArrowRight size={18} />
               </Link>
               <Link
                 to="/login"
