@@ -130,11 +130,10 @@ npm run build
 
 ## 7. Screenshots or Short Demonstration
 
-Place captured application screenshots in `screenshots/` before final submission:
-- `[Pending capture]` `screenshots/splash-and-landing.png` — Animated splash & landing page
-- `[Pending capture]` `screenshots/google-signin.png` — Google authentication & role onboarding
-- `[Pending capture]` `screenshots/patient-portal.png` — Patient live queue token & wait estimate
-- `[Pending capture]` `screenshots/clinic-desk.png` — Clinic Queue Desk operations
+![Animated Splash and Landing Page](./screenshots/splash-and-landing.png)
+![Google Sign-In and Role Onboarding](./screenshots/google-signin.png)
+![Patient Portal Live Queue View](./screenshots/patient-portal.png)
+![Clinic Queue Desk](./screenshots/clinic-desk.png)
 
 ---
 
