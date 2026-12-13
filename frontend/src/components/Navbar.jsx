@@ -1,14 +1,43 @@
 import { LogOut, Menu, X } from 'lucide-react';
-import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { USER_ROLES } from '../utils/constants';
 import { TurnoraLogo } from './TurnoraLogo';
 
+const SECTION_IDS = ['problem', 'how-it-works', 'features', 'security'];
+
 export function Navbar() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState('');
+
+  useEffect(() => {
+    if (user || location.pathname !== '/home') {
+      setActiveSection('');
+      return undefined;
+    }
+
+    const updateActiveSection = () => {
+      const offset = 140;
+      let current = '';
+      for (const id of SECTION_IDS) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= offset) {
+          current = id;
+        }
+      }
+      setActiveSection(current);
+    };
+
+    updateActiveSection();
+    window.addEventListener('scroll', updateActiveSection, { passive: true });
+    return () => window.removeEventListener('scroll', updateActiveSection);
+  }, [user, location.pathname]);
 
   const handleLogout = async () => {
     await logout();
@@ -27,16 +56,28 @@ export function Navbar() {
 
         {!user && (
           <nav className="nav-links" aria-label="Primary navigation">
-            <a href="/home#problem" className="nav-link">
+            <a
+              href="/home#problem"
+              className={`nav-link ${activeSection === 'problem' ? 'active' : ''}`}
+            >
               Why TURNORA
             </a>
-            <a href="/home#how-it-works" className="nav-link">
+            <a
+              href="/home#how-it-works"
+              className={`nav-link ${activeSection === 'how-it-works' ? 'active' : ''}`}
+            >
               How It Works
             </a>
-            <a href="/home#features" className="nav-link">
+            <a
+              href="/home#features"
+              className={`nav-link ${activeSection === 'features' ? 'active' : ''}`}
+            >
               Features
             </a>
-            <a href="/home#security" className="nav-link">
+            <a
+              href="/home#security"
+              className={`nav-link ${activeSection === 'security' ? 'active' : ''}`}
+            >
               Security
             </a>
           </nav>
@@ -91,16 +132,32 @@ export function Navbar() {
 
       {!user && (
         <div className={`mobile-drawer ${menuOpen ? 'open' : ''}`}>
-          <a href="/home#problem" className="nav-link" onClick={() => setMenuOpen(false)}>
+          <a
+            href="/home#problem"
+            className={`nav-link ${activeSection === 'problem' ? 'active' : ''}`}
+            onClick={() => setMenuOpen(false)}
+          >
             Why TURNORA
           </a>
-          <a href="/home#how-it-works" className="nav-link" onClick={() => setMenuOpen(false)}>
+          <a
+            href="/home#how-it-works"
+            className={`nav-link ${activeSection === 'how-it-works' ? 'active' : ''}`}
+            onClick={() => setMenuOpen(false)}
+          >
             How It Works
           </a>
-          <a href="/home#features" className="nav-link" onClick={() => setMenuOpen(false)}>
+          <a
+            href="/home#features"
+            className={`nav-link ${activeSection === 'features' ? 'active' : ''}`}
+            onClick={() => setMenuOpen(false)}
+          >
             Features
           </a>
-          <a href="/home#security" className="nav-link" onClick={() => setMenuOpen(false)}>
+          <a
+            href="/home#security"
+            className={`nav-link ${activeSection === 'security' ? 'active' : ''}`}
+            onClick={() => setMenuOpen(false)}
+          >
             Security
           </a>
         </div>
