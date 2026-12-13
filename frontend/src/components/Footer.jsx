@@ -1,4 +1,5 @@
 import { ShieldCheck } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { TurnoraLogo } from './TurnoraLogo';
 
 export function Footer() {
@@ -7,24 +8,62 @@ export function Footer() {
       <div
         className="container"
         style={{
-          display: 'flex',
-          flexWrap: 'wrap',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          gap: '1rem'
+          display: 'grid',
+          gap: '1.5rem'
         }}
       >
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
-          <TurnoraLogo size={28} />
-          <p>Live Queue Management Platform for Modern Clinics.</p>
+        <div
+          style={{
+            display: 'flex',
+            flexWrap: 'wrap',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: '1.25rem'
+          }}
+        >
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
+            <TurnoraLogo size={30} variant="light" />
+            <p style={{ maxWidth: '42ch' }}>
+              Live digital queue management for modern clinics. Your Time. Your Turn.
+            </p>
+          </div>
+
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1.25rem', fontWeight: 500 }}>
+            <a href="/home#problem" className="nav-link">
+              Why TURNORA
+            </a>
+            <a href="/home#how-it-works" className="nav-link">
+              How It Works
+            </a>
+            <a href="/home#features" className="nav-link">
+              Features
+            </a>
+            <Link to="/login" className="nav-link">
+              Sign In
+            </Link>
+            <Link to="/signup" className="nav-link">
+              Get Started
+            </Link>
+          </div>
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--text-secondary)' }}>
-          <ShieldCheck size={16} color="var(--teal-400)" />
-          <span>Queue operations only — zero medical records stored.</span>
+        <div
+          style={{
+            paddingTop: '1.25rem',
+            borderTop: '1px solid var(--border-subtle)',
+            display: 'flex',
+            flexWrap: 'wrap',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: '0.85rem'
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--text-primary)' }}>
+            <ShieldCheck size={16} color="var(--teal-primary)" />
+            <span>Queue operations only — zero medical records stored.</span>
+          </div>
+          <p>© {new Date().getFullYear()} TURNORA. Built for reliable clinic flow.</p>
         </div>
-
-        <p>© {new Date().getFullYear()} TURNORA. Built for reliable clinic flow.</p>
       </div>
     </footer>
   );

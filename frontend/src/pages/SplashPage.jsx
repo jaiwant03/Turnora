@@ -28,20 +28,56 @@ export function SplashPage() {
 
   return (
     <div className="splash-screen">
-      <div className="splash-logo-wrap">
-        <TurnoraLogo size={64} animated />
+      <div className="splash-glow-ring">
+        <TurnoraLogo size={64} variant="inverse" showWordmark={false} />
       </div>
-      <p style={{ color: 'var(--text-secondary)', fontSize: '1.05rem', maxWidth: '34ch' }}>
-        Live Queue Management for Modern Clinics
-      </p>
+
+      <div style={{ display: 'grid', gap: '0.45rem' }}>
+        <h1
+          style={{
+            color: '#FFFFFF',
+            fontSize: 'clamp(2rem, 5vw, 2.75rem)',
+            letterSpacing: '0.08em',
+            fontWeight: 800
+          }}
+        >
+          TURNORA
+        </h1>
+        <p style={{ color: 'rgba(255, 255, 255, 0.92)', fontSize: '1.1rem', fontWeight: 500 }}>
+          Your Time. Your Turn.
+        </p>
+      </div>
+
+      <svg
+        className="splash-ecg"
+        viewBox="0 0 180 44"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true"
+      >
+        <path
+          className="splash-ecg-path"
+          d="M4 24H46L56 12L66 36L78 6L90 38L100 24H176"
+          stroke="#FFFFFF"
+          strokeWidth="2.6"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+
       <div className="splash-progress-track" aria-hidden="true">
         <div className="splash-progress-bar" />
       </div>
+
       <button
         type="button"
         onClick={handleSkip}
-        className="btn btn-ghost btn-sm"
-        style={{ marginTop: '0.5rem' }}
+        className="btn btn-sm"
+        style={{
+          background: 'rgba(255,255,255,0.16)',
+          color: '#FFFFFF',
+          borderColor: 'rgba(255,255,255,0.35)'
+        }}
       >
         Continue to TURNORA
       </button>
