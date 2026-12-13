@@ -273,7 +273,14 @@ export function PatientDashboard() {
                     />
                   </div>
                 ) : (
-                  <div className="grid-2">
+                  <div
+                    className={activeTokens.length === 1 ? undefined : 'grid-2'}
+                    style={
+                      activeTokens.length === 1
+                        ? { maxWidth: '680px', margin: '0 auto' }
+                        : undefined
+                    }
+                  >
                     {activeTokens.map((token) => (
                       <div key={token._id} className="card-featured-teal">
                         <div
@@ -449,7 +456,14 @@ export function PatientDashboard() {
                     description="No registered clinics matched your search. Try clearing the filter."
                   />
                 ) : (
-                  <div className="grid-2">
+                  <div
+                    className={activeTokens.length === 1 ? undefined : 'grid-2'}
+                    style={
+                      activeTokens.length === 1
+                        ? { maxWidth: '680px', margin: '0 auto' }
+                        : undefined
+                    }
+                  >
                     {clinics.map((clinic) => {
                       const hasActiveSession = Boolean(clinic.activeQueue);
                       const alreadyJoined = activeTokens.some(
