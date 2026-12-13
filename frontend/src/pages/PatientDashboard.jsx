@@ -253,13 +253,11 @@ export function PatientDashboard() {
                     <img
                       src={patientQueueImg}
                       alt="Patient checking digital queue token"
+                      className="blend-illustration"
                       style={{
                         maxHeight: '200px',
                         width: '100%',
-                        objectFit: 'contain',
-                        borderRadius: 'var(--radius-md)',
-                        background: 'var(--bg-soft)',
-                        padding: '0.5rem'
+                        objectFit: 'contain'
                       }}
                     />
                     <EmptyState

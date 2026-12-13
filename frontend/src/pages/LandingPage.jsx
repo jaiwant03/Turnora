@@ -200,11 +200,12 @@ export function LandingPage() {
       {/* Section B – The Solution */}
       <section className="section">
         <div className="container">
-          <div className="hero-grid" style={{ gap: '2.5rem' }}>
+          <div className="hero-grid" style={{ gap: '2.5rem', alignItems: 'center' }}>
             <div className="hero-illustration-frame">
               <img
                 src={patientQueueImg}
                 alt="Patient comfortably seated in a modern clinic lounge checking their live TURNORA queue card"
+                style={{ maxHeight: '420px', width: '100%', objectFit: 'contain' }}
               />
             </div>
             <div>
@@ -215,7 +216,7 @@ export function LandingPage() {
                 Staff open a daily queue session with one click, and patients receive real-time
                 digital token updates from anywhere.
               </p>
-              <div style={{ display: 'grid', gap: '0.85rem', marginTop: '1.5rem' }}>
+              <div style={{ display: 'grid', gap: '0.85rem', marginTop: '1.35rem' }}>
                 {[
                   'Atomic sequential token generation prevents duplicate numbers.',
                   'Live Socket.IO sync updates patient screens without page refreshes.',
@@ -226,6 +227,25 @@ export function LandingPage() {
                     <span style={{ fontWeight: 500 }}>{point}</span>
                   </div>
                 ))}
+              </div>
+
+              <div className="grid-2" style={{ marginTop: '1.5rem', gap: '1rem' }}>
+                <div className="card-soft" style={{ padding: '1.1rem' }}>
+                  <div style={{ fontWeight: 700, fontSize: '0.95rem', color: 'var(--green-deep)' }}>
+                    Remote Queue Access
+                  </div>
+                  <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', marginTop: '0.25rem' }}>
+                    Patients check live position and people ahead before even walking into the lobby.
+                  </p>
+                </div>
+                <div className="card-soft" style={{ padding: '1.1rem' }}>
+                  <div style={{ fontWeight: 700, fontSize: '0.95rem', color: 'var(--green-deep)' }}>
+                    Wait-Time Formula
+                  </div>
+                  <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', marginTop: '0.25rem' }}>
+                    Estimated Wait = Active Patients Ahead × Clinic Average Service Duration.
+                  </p>
+                </div>
               </div>
             </div>
           </div>
@@ -391,12 +411,23 @@ export function LandingPage() {
             </div>
 
             <div
-              className="hero-illustration-frame"
-              style={{ marginTop: '1.5rem', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.5rem', alignItems: 'center', padding: '1.5rem' }}
+              style={{
+                marginTop: '1.5rem',
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
+                gap: '2rem',
+                alignItems: 'center',
+                background: 'var(--bg-secondary)',
+                border: '1px solid var(--border-subtle)',
+                borderRadius: 'var(--radius-xl)',
+                padding: '1.75rem'
+              }}
             >
               <img
                 src={clinicDeskImg}
                 alt="Clinic coordinator managing an organized digital queue board on a tablet"
+                className="blend-illustration"
+                style={{ maxHeight: '320px' }}
               />
               <div>
                 <span className="badge badge-teal">Operational Focus</span>

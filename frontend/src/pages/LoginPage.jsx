@@ -75,11 +75,8 @@ export function LoginPage() {
               <img
                 src={patientQueueImg}
                 alt="Patient comfortably tracking their digital queue token on a smartphone"
-                style={{
-                  borderRadius: 'var(--radius-lg)',
-                  border: '1px solid var(--border-subtle)',
-                  marginTop: '0.5rem'
-                }}
+                className="blend-illustration"
+                style={{ marginTop: '0.5rem' }}
               />
             </div>
 

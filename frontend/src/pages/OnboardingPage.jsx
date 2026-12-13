@@ -102,11 +102,8 @@ export function OnboardingPage() {
               <img
                 src={heroClinicImg}
                 alt="Modern clinic reception with digital queue check-in"
-                style={{
-                  borderRadius: 'var(--radius-lg)',
-                  border: '1px solid var(--border-subtle)',
-                  marginTop: '0.35rem'
-                }}
+                className="blend-illustration"
+                style={{ marginTop: '0.35rem' }}
               />
             </div>
 

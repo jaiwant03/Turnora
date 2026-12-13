@@ -525,19 +525,21 @@ select {
 }
 
 .hero-illustration-frame {
-  background: #ffffff;
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-xl);
-  padding: 1rem;
-  box-shadow: var(--shadow-card);
-  overflow: hidden;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  box-shadow: none;
+  overflow: visible;
 }
 
-.hero-illustration-frame img {
+.hero-illustration-frame img,
+.blend-illustration {
   width: 100%;
   height: auto;
-  border-radius: var(--radius-lg);
-  object-fit: cover;
+  border-radius: 0;
+  object-fit: contain;
+  mix-blend-mode: multiply;
 }
 
 .section {
