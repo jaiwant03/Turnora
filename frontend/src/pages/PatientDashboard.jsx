@@ -167,10 +167,15 @@ export function PatientDashboard() {
                 {initials}
               </div>
               <div>
-                <div style={{ fontSize: '0.84rem', color: 'var(--text-secondary)', fontWeight: 500 }}>
-                  {getGreeting()}
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
+                  <span className="badge badge-teal">Patient</span>
+                  <span style={{ fontSize: '0.84rem', color: 'var(--text-secondary)', fontWeight: 500 }}>
+                    {getGreeting()}
+                  </span>
                 </div>
-                <h1 style={{ fontSize: 'clamp(1.45rem, 2.5vw, 1.85rem)' }}>{user?.name}</h1>
+                <h1 style={{ fontSize: 'clamp(1.45rem, 2.5vw, 1.85rem)', marginTop: '0.2rem' }}>
+                  {user?.name}
+                </h1>
               </div>
             </div>
 

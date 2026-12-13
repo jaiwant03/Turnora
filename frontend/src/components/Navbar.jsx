@@ -90,6 +90,12 @@ export function Navbar() {
                 {user.role === USER_ROLES.CLINIC_OWNER ? 'Clinic Desk' : 'My Queue'}
               </Link>
               <span
+                className="badge badge-teal nav-desktop-only-auth"
+                style={{ textTransform: 'none', letterSpacing: '0.01em' }}
+              >
+                {user.role === USER_ROLES.CLINIC_OWNER ? 'Clinic Owner' : 'Patient'}
+              </span>
+              <span
                 style={{
                   fontSize: '0.86rem',
                   fontWeight: 600,

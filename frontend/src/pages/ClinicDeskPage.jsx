@@ -217,7 +217,7 @@ export function ClinicDeskPage() {
         <div className="container">
           <div className="page-header">
             <div>
-              <span className="badge badge-teal">Clinic Queue Desk</span>
+              <span className="badge badge-teal">Clinic Owner • Queue Desk</span>
               <h1 style={{ fontSize: 'clamp(1.45rem, 2.5vw, 1.9rem)', marginTop: '0.45rem' }}>
                 {selectedClinic ? selectedClinic.name : `Welcome, ${user?.name}`}
               </h1>
