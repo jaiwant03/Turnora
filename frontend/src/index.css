@@ -481,14 +481,14 @@ select {
   min-height: calc(100svh - 72px);
   display: flex;
   align-items: center;
-  padding: 3rem 0 3.5rem;
+  padding: 1.75rem 0 2.25rem;
   background: linear-gradient(180deg, #ffffff 0%, #f7f9f7 65%, #f0f7f3 100%);
 }
 
 .hero-grid {
   display: grid;
   grid-template-columns: 1.05fr 0.95fr;
-  gap: 3rem;
+  gap: 2.25rem;
   align-items: center;
 }
 
@@ -541,7 +541,7 @@ select {
 }
 
 .section {
-  padding: 4.5rem 0;
+  padding: 3rem 0;
 }
 
 .section-alt {
@@ -551,8 +551,8 @@ select {
 }
 
 .section-header {
-  max-width: 680px;
-  margin-bottom: 2.5rem;
+  max-width: 720px;
+  margin-bottom: 1.75rem;
 }
 
 .section-title {

@@ -44,7 +44,7 @@ export function LandingPage() {
             </div>
             <p
               style={{
-                marginTop: '1.35rem',
+                marginTop: '1.25rem',
                 fontSize: '0.9rem',
                 fontWeight: 600,
                 color: 'var(--text-secondary)',
@@ -56,13 +56,41 @@ export function LandingPage() {
               <CheckCircle2 size={17} color="var(--teal-primary)" />
               Less waiting. Better experiences. More organized clinics.
             </p>
+
+            <div className="grid-3" style={{ marginTop: '1.5rem', gap: '0.85rem' }}>
+              <div className="card" style={{ padding: '0.95rem 1rem', boxShadow: 'var(--shadow-xs)' }}>
+                <div style={{ fontWeight: 700, fontSize: '0.92rem', color: 'var(--teal-primary)' }}>
+                  Atomic Tokens
+                </div>
+                <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', marginTop: '0.2rem' }}>
+                  Sequential numbers with zero duplicate joins
+                </div>
+              </div>
+              <div className="card" style={{ padding: '0.95rem 1rem', boxShadow: 'var(--shadow-xs)' }}>
+                <div style={{ fontWeight: 700, fontSize: '0.92rem', color: 'var(--teal-primary)' }}>
+                  Live Socket.IO
+                </div>
+                <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', marginTop: '0.2rem' }}>
+                  Instant turn updates without refreshing
+                </div>
+              </div>
+              <div className="card" style={{ padding: '0.95rem 1rem', boxShadow: 'var(--shadow-xs)' }}>
+                <div style={{ fontWeight: 700, fontSize: '0.92rem', color: 'var(--teal-primary)' }}>
+                  Privacy-First
+                </div>
+                <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', marginTop: '0.2rem' }}>
+                  Queue operations only, zero medical data
+                </div>
+              </div>
+            </div>
           </div>
 
-          <div className="hero-visual-stack">
-            <div className="hero-illustration-frame float-gentle">
+          <div className="hero-visual-stack" style={{ gap: '0.95rem' }}>
+            <div className="hero-illustration-frame float-gentle" style={{ padding: '0.75rem' }}>
               <img
                 src={heroClinicImg}
                 alt="Modern sunlit clinic reception with a patient viewing a digital queue token on a smartphone"
+                style={{ maxHeight: '310px', width: '100%', objectFit: 'cover' }}
               />
             </div>
 
@@ -306,6 +334,21 @@ export function LandingPage() {
                   </li>
                 ))}
               </ul>
+            </div>
+            <div className="grid-4" style={{ marginTop: '1.25rem' }}>
+              {[
+                { badge: 'WAITING', cls: 'badge-sky', desc: 'Patient joined and sees live people ahead.' },
+                { badge: 'CALLED', cls: 'badge-amber', desc: 'Reception alerts the patient to approach desk.' },
+                { badge: 'SERVING', cls: 'badge-teal', desc: 'Patient is currently in consultation.' },
+                { badge: 'COMPLETED', cls: 'badge-emerald', desc: 'Visit finished; next waiting token advances.' }
+              ].map((step) => (
+                <div key={step.badge} className="card" style={{ padding: '1.1rem' }}>
+                  <span className={`badge ${step.cls}`}>{step.badge}</span>
+                  <p style={{ fontSize: '0.86rem', color: 'var(--text-secondary)', marginTop: '0.55rem' }}>
+                    {step.desc}
+                  </p>
+                </div>
+              ))}
             </div>
           </div>
 
