@@ -3,7 +3,6 @@
 **GitHub Repository:** https://github.com/jaiwant03/Turnora  
 **Live Frontend (Vercel):** https://turnora-eta.vercel.app  
 **Live Backend (Render):** https://turnora.onrender.com  
-**Demonstration Video:** `[Add Loom / YouTube / Drive demo link here]`
 
 ---
 
