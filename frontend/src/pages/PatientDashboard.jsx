@@ -457,9 +457,9 @@ export function PatientDashboard() {
                   />
                 ) : (
                   <div
-                    className={activeTokens.length === 1 ? undefined : 'grid-2'}
+                    className={clinics.length === 1 ? undefined : 'grid-2'}
                     style={
-                      activeTokens.length === 1
+                      clinics.length === 1
                         ? { maxWidth: '680px', margin: '0 auto' }
                         : undefined
                     }
