@@ -200,12 +200,12 @@ export function LandingPage() {
       {/* Section B – The Solution */}
       <section className="section">
         <div className="container">
-          <div className="hero-grid" style={{ gap: '2.5rem', alignItems: 'center' }}>
+          <div className="hero-grid" style={{ gap: '1.75rem', alignItems: 'center' }}>
             <div className="hero-illustration-frame">
               <img
                 src={patientQueueImg}
                 alt="Patient comfortably seated in a modern clinic lounge checking their live TURNORA queue card"
-                style={{ maxHeight: '420px', width: '100%', objectFit: 'contain' }}
+                style={{ maxHeight: '440px', width: '100%', objectFit: 'contain' }}
               />
             </div>
             <div>
@@ -355,21 +355,31 @@ export function LandingPage() {
                 ))}
               </ul>
             </div>
-            <div className="grid-4" style={{ marginTop: '1.25rem' }}>
-              {[
-                { badge: 'WAITING', cls: 'badge-sky', desc: 'Patient joined and sees live people ahead.' },
-                { badge: 'CALLED', cls: 'badge-amber', desc: 'Reception alerts the patient to approach desk.' },
-                { badge: 'SERVING', cls: 'badge-teal', desc: 'Patient is currently in consultation.' },
-                { badge: 'COMPLETED', cls: 'badge-emerald', desc: 'Visit finished; next waiting token advances.' }
-              ].map((step) => (
-                <div key={step.badge} className="card" style={{ padding: '1.1rem' }}>
-                  <span className={`badge ${step.cls}`}>{step.badge}</span>
-                  <p style={{ fontSize: '0.86rem', color: 'var(--text-secondary)', marginTop: '0.55rem' }}>
-                    {step.desc}
-                  </p>
-                </div>
-              ))}
-            </div>
+          </div>
+
+          <div className="grid-4" style={{ textAlign: 'center' }}>
+            {[
+              { badge: 'WAITING', cls: 'badge-sky', desc: 'Patient joined and sees live people ahead.' },
+              { badge: 'CALLED', cls: 'badge-amber', desc: 'Reception alerts the patient to approach desk.' },
+              { badge: 'SERVING', cls: 'badge-teal', desc: 'Patient is currently in consultation.' },
+              { badge: 'COMPLETED', cls: 'badge-emerald', desc: 'Visit finished; next waiting token advances.' }
+            ].map((step) => (
+              <div
+                key={step.badge}
+                className="card"
+                style={{
+                  padding: '1.25rem',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  alignItems: 'center'
+                }}
+              >
+                <span className={`badge ${step.cls}`}>{step.badge}</span>
+                <p style={{ fontSize: '0.88rem', color: 'var(--text-secondary)', marginTop: '0.65rem' }}>
+                  {step.desc}
+                </p>
+              </div>
+            ))}
           </div>
 
           {/* Section F – Product Preview */}

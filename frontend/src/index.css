@@ -540,6 +540,7 @@ select {
   border-radius: 0;
   object-fit: contain;
   mix-blend-mode: multiply;
+  filter: brightness(1.04) contrast(1.02);
 }
 
 .section {
