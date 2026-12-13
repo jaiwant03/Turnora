@@ -5,7 +5,7 @@ export function AppLayout({ children }) {
   return (
     <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
       <Navbar />
-      <main style={{ flex: 1 }}>{children}</main>
+      <main className="app-main">{children}</main>
       <Footer />
     </div>
   );
