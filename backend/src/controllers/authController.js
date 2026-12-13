@@ -3,11 +3,13 @@ import { authenticateWithGoogle } from '../services/authService.js';
 import { asyncHandler } from '../utils/asyncHandler.js';
 import { sendSuccess } from '../utils/response.js';
 
-function getSessionCookieOptions() {
+function getSessionCookieOptions(req) {
+  const isHttps =
+    env.isProd || req?.secure || req?.headers?.['x-forwarded-proto'] === 'https';
   return {
     httpOnly: true,
-    secure: env.isProd,
-    sameSite: env.isProd ? 'none' : 'lax',
+    secure: isHttps,
+    sameSite: isHttps ? 'none' : 'lax',
     maxAge: 7 * 24 * 60 * 60 * 1000,
     path: '/'
   };
@@ -28,7 +30,7 @@ export const googleAuth = asyncHandler(async (req, res) => {
     });
   }
 
-  res.cookie(env.COOKIE_NAME, result.sessionToken, getSessionCookieOptions());
+  res.cookie(env.COOKIE_NAME, result.sessionToken, getSessionCookieOptions(req));
 
   return sendSuccess(res, {
     statusCode: 200,
@@ -50,12 +52,13 @@ export const getCurrentUser = asyncHandler(async (req, res) => {
   });
 });
 
-export const logout = asyncHandler(async (_req, res) => {
+export const logout = asyncHandler(async (req, res) => {
+  const opts = getSessionCookieOptions(req);
   res.clearCookie(env.COOKIE_NAME, {
-    httpOnly: true,
-    secure: env.isProd,
-    sameSite: env.isProd ? 'none' : 'lax',
-    path: '/'
+    httpOnly: opts.httpOnly,
+    secure: opts.secure,
+    sameSite: opts.sameSite,
+    path: opts.path
   });
 
   return sendSuccess(res, {
