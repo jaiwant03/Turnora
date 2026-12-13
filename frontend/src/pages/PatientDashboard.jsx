@@ -43,6 +43,7 @@ export function PatientDashboard() {
   const [tokens, setTokens] = useState([]);
   const [search, setSearch] = useState('');
   const [loading, setLoading] = useState(true);
+  const [refreshing, setRefreshing] = useState(false);
   const [actionLoading, setActionLoading] = useState(false);
   const [error, setError] = useState('');
   const [successMessage, setSuccessMessage] = useState('');
@@ -91,6 +92,18 @@ export function PatientDashboard() {
   const handleSearchSubmit = (e) => {
     e.preventDefault();
     loadData(search);
+  };
+
+  const handleRefresh = async () => {
+    setRefreshing(true);
+    setError('');
+    setSuccessMessage('');
+    try {
+      await loadData(search);
+      setSuccessMessage('Queue and clinic status refreshed.');
+    } finally {
+      setRefreshing(false);
+    }
   };
 
   const handleJoinQueue = async (clinic) => {
@@ -198,12 +211,12 @@ export function PatientDashboard() {
               </button>
               <button
                 type="button"
-                onClick={() => loadData(search)}
+                onClick={handleRefresh}
                 className="btn btn-ghost btn-sm"
-                disabled={loading}
+                disabled={loading || refreshing}
               >
-                <RefreshCw size={15} />
-                Refresh
+                <RefreshCw size={15} className={refreshing ? 'spin-icon' : undefined} />
+                {refreshing ? 'Refreshing...' : 'Refresh'}
               </button>
             </div>
           </div>

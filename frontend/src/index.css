@@ -1016,6 +1016,10 @@ select {
   animation: spin 750ms linear infinite;
 }
 
+.spin-icon {
+  animation: spin 750ms linear infinite;
+}
+
 @keyframes spin {
   to {
     transform: rotate(360deg);
