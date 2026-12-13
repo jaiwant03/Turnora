@@ -165,51 +165,245 @@ export function LandingPage() {
         <div className="container">
           <div className="section-header">
             <span className="badge badge-amber">Why TURNORA</span>
-            <h2 className="section-title">
-              Healthcare Shouldn&apos;t Begin With Hours of Waiting.
-            </h2>
+            <h2 className="section-title">A Better Way to Experience Every Clinic Visit.</h2>
             <p className="section-desc">
-              TURNORA brings clarity, convenience and organization to every clinic visit.
+              Healthcare visits should be about getting the care you need, not wondering how long
+              you will have to wait.
             </p>
           </div>
 
-          <div className="grid-4">
-            <div className="card card-interactive">
-              <Clock size={26} color="var(--teal-primary)" />
-              <h3 style={{ marginTop: '0.9rem', fontSize: '1.08rem' }}>
-                Unpredictable Clinic Waiting Times
-              </h3>
-              <p style={{ marginTop: '0.45rem', color: 'var(--text-secondary)', fontSize: '0.92rem' }}>
-                Patients arrive without knowing how many people are ahead or roughly how long the
-                wait will take.
+          {/* Section A – The Real-World Problem */}
+          <div>
+            <h3 style={{ fontSize: '1.35rem', marginBottom: '1rem' }}>
+              The Waiting Room Experience Needs to Change.
+            </h3>
+            <div className="grid-4">
+              <div className="card card-interactive">
+                <Clock size={26} color="var(--teal-primary)" />
+                <h4 style={{ marginTop: '0.85rem', fontSize: '1.06rem' }}>
+                  Unpredictable Waiting Times
+                </h4>
+                <p style={{ marginTop: '0.45rem', color: 'var(--text-secondary)', fontSize: '0.92rem' }}>
+                  Patients often arrive without knowing how many people are ahead or how long the
+                  wait might take.
+                </p>
+              </div>
+              <div className="card card-interactive">
+                <Users size={26} color="var(--teal-primary)" />
+                <h4 style={{ marginTop: '0.85rem', fontSize: '1.06rem' }}>
+                  Crowded Waiting Rooms
+                </h4>
+                <p style={{ marginTop: '0.45rem', color: 'var(--text-secondary)', fontSize: '0.92rem' }}>
+                  Patients spend unnecessary time inside crowded clinic reception areas.
+                </p>
+              </div>
+              <div className="card card-interactive">
+                <Activity size={26} color="var(--teal-primary)" />
+                <h4 style={{ marginTop: '0.85rem', fontSize: '1.06rem' }}>
+                  Manual Queue Management
+                </h4>
+                <p style={{ marginTop: '0.45rem', color: 'var(--text-secondary)', fontSize: '0.92rem' }}>
+                  Paper tokens and manual calling make it harder for receptionists to coordinate
+                  patient flow.
+                </p>
+              </div>
+              <div className="card card-interactive">
+                <EyeOff size={26} color="var(--teal-primary)" />
+                <h4 style={{ marginTop: '0.85rem', fontSize: '1.06rem' }}>No Queue Visibility</h4>
+                <p style={{ marginTop: '0.45rem', color: 'var(--text-secondary)', fontSize: '0.92rem' }}>
+                  Without live queue information, patients repeatedly need to ask receptionists
+                  about their turn.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Section B – The Impact of Traditional Queues */}
+          <div className="subsection-block">
+            <h3 style={{ fontSize: '1.35rem', marginBottom: '1rem' }}>
+              When Queues Become a Daily Frustration.
+            </h3>
+            <div className="grid-3">
+              <div className="card">
+                <span className="badge badge-amber">Impact on Patients</span>
+                <p style={{ marginTop: '0.75rem', color: 'var(--text-secondary)', fontSize: '0.93rem' }}>
+                  Waiting blindly creates stress, disrupts work or family schedules, and forces
+                  patients to remain near the reception desk so they do not miss their name.
+                </p>
+              </div>
+              <div className="card">
+                <span className="badge badge-amber">Impact on Receptionists</span>
+                <p style={{ marginTop: '0.75rem', color: 'var(--text-secondary)', fontSize: '0.93rem' }}>
+                  Front-desk staff juggle check-ins, repeated wait-time inquiries, and manual
+                  adjustments whenever a patient steps out or cancels.
+                </p>
+              </div>
+              <div className="card">
+                <span className="badge badge-amber">Impact on Clinic Operations</span>
+                <p style={{ marginTop: '0.75rem', color: 'var(--text-secondary)', fontSize: '0.93rem' }}>
+                  Lobby congestion and uncoordinated handoffs slow down daily consultations and make
+                  clinic flow harder to organize.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Section C – Introducing TURNORA */}
+          <div className="subsection-block">
+            <div className="hero-grid" style={{ gap: '2rem', alignItems: 'center' }}>
+              <div>
+                <span className="badge badge-teal">Introducing TURNORA</span>
+                <h3 style={{ fontSize: '1.55rem', marginTop: '0.7rem' }}>
+                  Meet a Smarter Way to Manage Your Clinic Queue.
+                </h3>
+                <p style={{ marginTop: '0.65rem', color: 'var(--text-secondary)', fontSize: '0.98rem' }}>
+                  TURNORA connects patients and clinics through a digital queue management
+                  experience. Patients can join queues, receive digital tokens and follow their
+                  progress, while clinic staff can manage patient flow through an organized
+                  operational interface.
+                </p>
+              </div>
+              <div className="grid-2" style={{ gap: '1rem', alignItems: 'center' }}>
+                <img
+                  src={patientQueueImg}
+                  alt="Patient viewing live TURNORA digital queue token"
+                  className="blend-illustration"
+                  style={{ maxHeight: '240px', width: '100%', objectFit: 'contain' }}
+                />
+                <img
+                  src={clinicDeskImg}
+                  alt="Clinic receptionist managing patient queue on a tablet"
+                  className="blend-illustration"
+                  style={{ maxHeight: '240px', width: '100%', objectFit: 'contain' }}
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* Section D – Traditional Queues vs TURNORA */}
+          <div className="subsection-block">
+            <h3 style={{ fontSize: '1.35rem', marginBottom: '1rem' }}>
+              From Manual Waiting to Digital Queue Management.
+            </h3>
+            <div className="grid-2">
+              <div className="card" style={{ padding: '1.75rem' }}>
+                <span className="badge badge-muted">Traditional Approach</span>
+                <ul
+                  style={{
+                    listStyle: 'none',
+                    padding: 0,
+                    margin: '1rem 0 0',
+                    display: 'grid',
+                    gap: '0.65rem',
+                    color: 'var(--text-secondary)'
+                  }}
+                >
+                  {[
+                    'Paper-based tokens.',
+                    'Physical queue inquiries.',
+                    'Limited queue visibility.',
+                    'Manual patient calling.',
+                    'Uncertain waiting experience.'
+                  ].map((item) => (
+                    <li key={item} style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
+                      <Clock size={16} color="var(--text-muted)" style={{ flexShrink: 0 }} />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="card-soft" style={{ padding: '1.75rem', borderColor: 'var(--border-strong)' }}>
+                <span className="badge badge-teal">TURNORA Approach</span>
+                <ul
+                  style={{
+                    listStyle: 'none',
+                    padding: 0,
+                    margin: '1rem 0 0',
+                    display: 'grid',
+                    gap: '0.65rem'
+                  }}
+                >
+                  {[
+                    'Digital tokens.',
+                    "Queue information on the patient's device.",
+                    'Live queue progress.',
+                    'Organized receptionist controls.',
+                    'Estimated waiting-time visibility.'
+                  ].map((item) => (
+                    <li key={item} style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
+                      <CheckCircle2 size={17} color="var(--teal-primary)" style={{ flexShrink: 0 }} />
+                      <span style={{ fontWeight: 500 }}>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          {/* Section E – Why People Choose TURNORA */}
+          <div className="subsection-block">
+            <h3 style={{ fontSize: '1.35rem', marginBottom: '1rem' }}>
+              Designed Around Real Clinic Needs.
+            </h3>
+            <div className="grid-5">
+              {[
+                {
+                  title: 'Convenience for Patients',
+                  desc: 'Join open clinic queues digitally and check your turn from anywhere.'
+                },
+                {
+                  title: 'Queue Visibility',
+                  desc: 'See people ahead and estimated waiting time update as the queue moves.'
+                },
+                {
+                  title: 'Organized Operations',
+                  desc: 'Open, pause, resume, and close daily sessions in one clean desk.'
+                },
+                {
+                  title: 'Simpler Token Flow',
+                  desc: 'Sequential digital tokens prevent duplicates and reduce desk confusion.'
+                },
+                {
+                  title: 'Connected Workflows',
+                  desc: 'Patient screens and receptionist actions stay synchronized via Socket.IO.'
+                }
+              ].map((val) => (
+                <div key={val.title} className="card" style={{ padding: '1.15rem' }}>
+                  <div style={{ fontWeight: 700, fontSize: '0.96rem', color: 'var(--green-deep)' }}>
+                    {val.title}
+                  </div>
+                  <p style={{ fontSize: '0.84rem', color: 'var(--text-secondary)', marginTop: '0.4rem' }}>
+                    {val.desc}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Section F – Closing Message */}
+          <div
+            className="card"
+            style={{
+              marginTop: '2.25rem',
+              display: 'flex',
+              flexWrap: 'wrap',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: '1.25rem',
+              padding: '1.75rem 2rem'
+            }}
+          >
+            <div>
+              <h3 style={{ fontSize: '1.35rem' }}>Less Time Wondering. More Time Living.</h3>
+              <p style={{ color: 'var(--text-secondary)', marginTop: '0.35rem', maxWidth: '58ch' }}>
+                TURNORA makes clinic queue management more transparent, convenient and organized for
+                everyone involved.
               </p>
             </div>
-            <div className="card card-interactive">
-              <Users size={26} color="var(--teal-primary)" />
-              <h3 style={{ marginTop: '0.9rem', fontSize: '1.08rem' }}>Crowded Waiting Rooms</h3>
-              <p style={{ marginTop: '0.45rem', color: 'var(--text-secondary)', fontSize: '0.92rem' }}>
-                Without digital queue tracking, everyone waits on-site in crowded reception areas
-                at the same time.
-              </p>
-            </div>
-            <div className="card card-interactive">
-              <Activity size={26} color="var(--teal-primary)" />
-              <h3 style={{ marginTop: '0.9rem', fontSize: '1.08rem' }}>Manual Token Management</h3>
-              <p style={{ marginTop: '0.45rem', color: 'var(--text-secondary)', fontSize: '0.92rem' }}>
-                Paper clipboards make skipped patients, walk-outs, and sequential calling harder to
-                coordinate.
-              </p>
-            </div>
-            <div className="card card-interactive">
-              <EyeOff size={26} color="var(--teal-primary)" />
-              <h3 style={{ marginTop: '0.9rem', fontSize: '1.08rem' }}>
-                Lack of Visibility Into Queue Progress
-              </h3>
-              <p style={{ marginTop: '0.45rem', color: 'var(--text-secondary)', fontSize: '0.92rem' }}>
-                Patients cannot see live movement, leading to repeated questions at the reception
-                desk.
-              </p>
-            </div>
+            <Link to="/signup" className="btn btn-primary btn-lg">
+              Get Started <ArrowRight size={18} />
+            </Link>
           </div>
         </div>
       </section>
@@ -219,38 +413,261 @@ export function LandingPage() {
         <div className="container">
           <div className="section-header">
             <span className="badge badge-teal">How It Works</span>
-            <h2 className="section-title">Three Simple Steps. A Better Clinic Experience.</h2>
+            <h2 className="section-title">From Clinic Discovery to Your Turn. Made Simple.</h2>
+            <p className="section-desc">
+              TURNORA connects patients and clinic staff through one streamlined digital queue
+              experience.
+            </p>
           </div>
 
-          <div className="grid-3">
-            <div className="card card-interactive">
-              <span className="badge badge-teal">
-                STEP <AnimatedNumber value={1} />
-              </span>
-              <h3 style={{ marginTop: '0.9rem', fontSize: '1.15rem' }}>Discover a Clinic</h3>
-              <p style={{ marginTop: '0.45rem', color: 'var(--text-secondary)', fontSize: '0.94rem' }}>
-                Find a participating clinic and explore its available queue.
+          {/* Section A – Patient Journey (5-Step Connected Timeline) */}
+          <div>
+            <h3 style={{ fontSize: '1.3rem', marginBottom: '1rem' }}>Patient Journey</h3>
+            <div className="timeline-grid">
+              {[
+                {
+                  num: 1,
+                  title: 'Create Your Account',
+                  desc: 'Patients access TURNORA through the existing registration and authentication flow.'
+                },
+                {
+                  num: 2,
+                  title: 'Discover a Clinic',
+                  desc: 'Patients browse participating clinics using the existing clinic discovery functionality.'
+                },
+                {
+                  num: 3,
+                  title: 'Join the Digital Queue',
+                  desc: 'Patients select an available clinic queue and use the existing queue joining workflow.'
+                },
+                {
+                  num: 4,
+                  title: 'Receive Your Digital Token',
+                  desc: 'The application displays the generated token and relevant queue information.'
+                },
+                {
+                  num: 5,
+                  title: 'Track Your Turn',
+                  desc: 'Patients monitor their queue position, estimated waiting time and status in real time.'
+                }
+              ].map((step, idx) => (
+                <div key={step.num} className="timeline-step">
+                  <div className="timeline-connector">
+                    <span className="timeline-dot">
+                      <AnimatedNumber value={step.num} />
+                    </span>
+                    {idx < 4 && <span className="timeline-line" aria-hidden="true" />}
+                  </div>
+                  <div style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--teal-primary)' }}>
+                    STEP {step.num}
+                  </div>
+                  <h4 style={{ fontSize: '1.02rem' }}>{step.title}</h4>
+                  <p style={{ fontSize: '0.86rem', color: 'var(--text-secondary)' }}>{step.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Section B – A Better Experience for Clinics */}
+          <div className="subsection-block">
+            <h3 style={{ fontSize: '1.3rem', marginBottom: '1rem' }}>
+              Clinic Queue Management, Made More Organized.
+            </h3>
+            <div className="grid-4">
+              {[
+                {
+                  step: 1,
+                  title: 'Access the Clinic Interface',
+                  desc: 'Authorized clinic staff access their existing account.'
+                },
+                {
+                  step: 2,
+                  title: 'Manage the Queue',
+                  desc: 'View the available patient queue through the existing interface.'
+                },
+                {
+                  step: 3,
+                  title: 'Call the Next Patient',
+                  desc: 'Use the existing Call Next functionality to progress the queue.'
+                },
+                {
+                  step: 4,
+                  title: 'Keep the Queue Updated',
+                  desc: 'The system updates relevant queue information using the existing backend and Socket.IO.'
+                }
+              ].map((item) => (
+                <div key={item.step} className="card card-interactive">
+                  <span className="badge badge-emerald">
+                    STEP <AnimatedNumber value={item.step} />
+                  </span>
+                  <h4 style={{ marginTop: '0.8rem', fontSize: '1.05rem' }}>{item.title}</h4>
+                  <p style={{ marginTop: '0.4rem', fontSize: '0.88rem', color: 'var(--text-secondary)' }}>
+                    {item.desc}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Section C – Understanding Your Digital Token */}
+          <div className="subsection-block">
+            <div className="hero-grid" style={{ gap: '2rem', alignItems: 'center' }}>
+              <div>
+                <span className="badge badge-teal">Token Breakdown</span>
+                <h3 style={{ fontSize: '1.45rem', marginTop: '0.65rem' }}>
+                  Your Queue. Clearly Presented.
+                </h3>
+                <p style={{ color: 'var(--text-secondary)', marginTop: '0.5rem' }}>
+                  Every active patient token presents five essential pieces of live queue
+                  information at a glance (sample values shown below are illustrative):
+                </p>
+                <ul
+                  style={{
+                    listStyle: 'none',
+                    padding: 0,
+                    margin: '1rem 0 0',
+                    display: 'grid',
+                    gap: '0.55rem'
+                  }}
+                >
+                  {[
+                    'Digital token number assigned sequentially on join',
+                    'Current queue position among waiting patients',
+                    'People ahead currently in the active queue',
+                    'Estimated waiting time (active ahead × average service duration)',
+                    'Live queue status (WAITING, CALLED, SERVING)'
+                  ].map((line) => (
+                    <li key={line} style={{ display: 'flex', alignItems: 'center', gap: '0.55rem' }}>
+                      <CheckCircle2 size={16} color="var(--teal-primary)" style={{ flexShrink: 0 }} />
+                      <span style={{ fontSize: '0.92rem' }}>{line}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="card-featured-teal">
+                <div
+                  style={{
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    alignItems: 'center',
+                    marginBottom: '1rem'
+                  }}
+                >
+                  <span style={{ fontSize: '0.82rem', fontWeight: 700, opacity: 0.9 }}>
+                    Illustrative Token Interface
+                  </span>
+                  <span
+                    className="badge"
+                    style={{
+                      background: 'rgba(255,255,255,0.2)',
+                      color: '#FFFFFF',
+                      borderColor: 'rgba(255,255,255,0.35)'
+                    }}
+                  >
+                    WAITING
+                  </span>
+                </div>
+                <div style={{ fontSize: '0.84rem', opacity: 0.9 }}>Sample Clinic Queue</div>
+                <div style={{ fontSize: '2.75rem', fontWeight: 800, lineHeight: 1.1, marginTop: '0.2rem' }}>
+                  <AnimatedNumber value={14} prefix="#" />
+                </div>
+                <div
+                  className="grid-3"
+                  style={{
+                    marginTop: '1.15rem',
+                    paddingTop: '0.9rem',
+                    borderTop: '1px solid rgba(255,255,255,0.22)'
+                  }}
+                >
+                  <div>
+                    <div style={{ fontSize: '0.76rem', opacity: 0.85 }}>Queue Position</div>
+                    <div style={{ fontSize: '1.15rem', fontWeight: 800 }}>
+                      <AnimatedNumber value={4} prefix="#" />
+                    </div>
+                  </div>
+                  <div>
+                    <div style={{ fontSize: '0.76rem', opacity: 0.85 }}>People Ahead</div>
+                    <div style={{ fontSize: '1.15rem', fontWeight: 800 }}>
+                      <AnimatedNumber value={3} />
+                    </div>
+                  </div>
+                  <div>
+                    <div style={{ fontSize: '0.76rem', opacity: 0.85 }}>Estimated Wait</div>
+                    <div style={{ fontSize: '1.15rem', fontWeight: 800 }}>
+                      <AnimatedNumber value={30} prefix="~" suffix="m" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Section D – How Live Queue Updates Work */}
+          <div className="subsection-block">
+            <h3 style={{ fontSize: '1.3rem', marginBottom: '0.45rem' }}>
+              Stay Connected as the Queue Moves.
+            </h3>
+            <p style={{ color: 'var(--text-secondary)', marginBottom: '1.25rem' }}>
+              When a clinic receptionist updates the queue, TURNORA broadcasts the latest queue
+              snapshot to connected patient browsers via Socket.IO.
+            </p>
+            <div className="grid-4">
+              {[
+                {
+                  badge: '1 • Reception Action',
+                  text: 'Clinic receptionist calls the next patient.'
+                },
+                {
+                  badge: '2 • MongoDB Update',
+                  text: 'The queue progresses and persists the updated token state.'
+                },
+                {
+                  badge: '3 • Socket.IO Broadcast',
+                  text: 'Relevant patient queue information updates automatically.'
+                },
+                {
+                  badge: '4 • Patient Screen',
+                  text: 'The patient can view the latest available queue information.'
+                }
+              ].map((item, i) => (
+                <div
+                  key={item.badge}
+                  className="card card-bubble"
+                  style={{ padding: '1.25rem', animationDelay: `${i * 0.3}s` }}
+                >
+                  <span className="badge badge-teal">{item.badge}</span>
+                  <p style={{ marginTop: '0.65rem', fontSize: '0.9rem', color: 'var(--text-secondary)' }}>
+                    {item.text}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Section E – Final Message */}
+          <div
+            className="card-soft"
+            style={{
+              marginTop: '2.25rem',
+              display: 'flex',
+              flexWrap: 'wrap',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: '1.25rem',
+              padding: '1.75rem 2rem'
+            }}
+          >
+            <div>
+              <h3 style={{ fontSize: '1.35rem' }}>Every Turn, More Organized.</h3>
+              <p style={{ color: 'var(--text-secondary)', marginTop: '0.35rem', maxWidth: '58ch' }}>
+                Whether you are joining a queue or managing one, TURNORA helps make the clinic
+                experience clearer and easier to follow.
               </p>
             </div>
-            <div className="card card-interactive">
-              <span className="badge badge-teal">
-                STEP <AnimatedNumber value={2} />
-              </span>
-              <h3 style={{ marginTop: '0.9rem', fontSize: '1.15rem' }}>Get Your Digital Token</h3>
-              <p style={{ marginTop: '0.45rem', color: 'var(--text-secondary)', fontSize: '0.94rem' }}>
-                Join the queue and receive your digital token.
-              </p>
-            </div>
-            <div className="card card-interactive">
-              <span className="badge badge-teal">
-                STEP <AnimatedNumber value={3} />
-              </span>
-              <h3 style={{ marginTop: '0.9rem', fontSize: '1.15rem' }}>Follow Your Turn Live</h3>
-              <p style={{ marginTop: '0.45rem', color: 'var(--text-secondary)', fontSize: '0.94rem' }}>
-                Track your queue position and estimated waiting time as the clinic processes
-                patients.
-              </p>
-            </div>
+            <Link to="/signup" className="btn btn-primary btn-lg">
+              Get Started <ArrowRight size={18} />
+            </Link>
           </div>
         </div>
       </section>
@@ -474,71 +891,134 @@ export function LandingPage() {
       {/* Security Section */}
       <section id="security" className="section">
         <div className="container">
-          <div className="card" style={{ padding: '2.25rem' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem', marginBottom: '1.5rem' }}>
-              <div
-                style={{
-                  width: '48px',
-                  height: '48px',
-                  borderRadius: '14px',
-                  background: 'var(--bg-soft)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  flexShrink: 0
-                }}
-              >
-                <ShieldCheck size={26} color="var(--teal-primary)" />
+          <div className="section-header">
+            <span className="badge badge-teal">Security &amp; Privacy</span>
+            <h2 className="section-title">Your Information Deserves Care.</h2>
+            <p className="section-desc">
+              We believe a convenient digital clinic experience should also be designed with
+              responsible access and information handling.
+            </p>
+          </div>
+
+          <div className="grid-2" style={{ gap: '1.5rem' }}>
+            {/* Section A – Account Authentication */}
+            <div className="card">
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', marginBottom: '0.75rem' }}>
+                <Lock size={20} color="var(--teal-primary)" />
+                <span className="badge badge-teal">Account Authentication</span>
               </div>
-              <div>
-                <h2 style={{ fontSize: '1.55rem' }}>Your Information Deserves Care.</h2>
-                <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem' }}>
-                  TURNORA is built strictly for clinic queue coordination — no medical records are
-                  stored.
-                </p>
-              </div>
+              <h3 style={{ fontSize: '1.2rem' }}>Secure Access Starts With Your Account.</h3>
+              <p style={{ color: 'var(--text-secondary)', marginTop: '0.55rem', fontSize: '0.93rem' }}>
+                Users sign in through Google Identity Services. The Express backend verifies the
+                Google ID token signature and audience against the configured Google Client ID before
+                issuing an HTTP-only JWT session cookie.
+              </p>
             </div>
 
-            <div className="grid-3" style={{ gap: '1.25rem' }}>
-              <div
-                className="card-soft"
-                style={{ padding: '1.25rem', display: 'flex', gap: '0.75rem', alignItems: 'flex-start' }}
-              >
-                <Lock size={19} color="var(--teal-primary)" style={{ marginTop: '2px', flexShrink: 0 }} />
-                <div>
-                  <strong style={{ fontSize: '0.98rem' }}>Verified Google Authentication</strong>
-                  <p style={{ color: 'var(--text-secondary)', fontSize: '0.88rem', marginTop: '0.3rem' }}>
-                    Google ID tokens are verified on the backend and exchanged for HTTP-only JWT
-                    session cookies.
-                  </p>
-                </div>
+            {/* Section B – Role-Based Access */}
+            <div className="card">
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', marginBottom: '0.75rem' }}>
+                <Users size={20} color="var(--teal-primary)" />
+                <span className="badge badge-emerald">Role-Based Access</span>
               </div>
-              <div
-                className="card-soft"
-                style={{ padding: '1.25rem', display: 'flex', gap: '0.75rem', alignItems: 'flex-start' }}
-              >
-                <Lock size={19} color="var(--teal-primary)" style={{ marginTop: '2px', flexShrink: 0 }} />
-                <div>
-                  <strong style={{ fontSize: '0.98rem' }}>Role & Ownership Access Control</strong>
-                  <p style={{ color: 'var(--text-secondary)', fontSize: '0.88rem', marginTop: '0.3rem' }}>
-                    API routes and Socket.IO rooms enforce clinic ownership and restrict patients to
-                    their own tokens.
-                  </p>
-                </div>
+              <h3 style={{ fontSize: '1.2rem' }}>Relevant Access for Every Role.</h3>
+              <p style={{ color: 'var(--text-secondary)', marginTop: '0.55rem', fontSize: '0.93rem' }}>
+                TURNORA distinguishes between Patient accounts and Clinic Owner accounts. Backend
+                role middleware and frontend protected routes keep clinic queue desk actions
+                restricted to clinic owners and patient token actions restricted to patients.
+              </p>
+            </div>
+
+            {/* Section C – Application Protection */}
+            <div className="card">
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', marginBottom: '0.75rem' }}>
+                <ShieldCheck size={20} color="var(--teal-primary)" />
+                <span className="badge badge-teal">Application Protection</span>
               </div>
-              <div
-                className="card-soft"
-                style={{ padding: '1.25rem', display: 'flex', gap: '0.75rem', alignItems: 'flex-start' }}
+              <h3 style={{ fontSize: '1.2rem' }}>Built With Responsible Access in Mind.</h3>
+              <ul
+                style={{
+                  listStyle: 'none',
+                  padding: 0,
+                  margin: '0.75rem 0 0',
+                  display: 'grid',
+                  gap: '0.5rem',
+                  fontSize: '0.9rem',
+                  color: 'var(--text-secondary)'
+                }}
               >
-                <Lock size={19} color="var(--teal-primary)" style={{ marginTop: '2px', flexShrink: 0 }} />
-                <div>
-                  <strong style={{ fontSize: '0.98rem' }}>Minimal Queue-Only Data</strong>
-                  <p style={{ color: 'var(--text-secondary)', fontSize: '0.88rem', marginTop: '0.3rem' }}>
-                    Only basic profile identity and queue token timestamps are persisted, with Zod
-                    validation and input sanitization.
-                  </p>
-                </div>
+                {[
+                  'Protected routes and JWT authentication middleware on private APIs',
+                  'Clinic and token ownership checks before updates or deletions',
+                  'Zod request validation and recursive input key sanitization',
+                  'Helmet headers, CORS origin allowlisting, and API rate limiting'
+                ].map((item) => (
+                  <li key={item} style={{ display: 'flex', alignItems: 'center', gap: '0.55rem' }}>
+                    <CheckCircle2 size={16} color="var(--teal-primary)" style={{ flexShrink: 0 }} />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Section D – Data Handling */}
+            <div className="card">
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', marginBottom: '0.75rem' }}>
+                <EyeOff size={20} color="var(--teal-primary)" />
+                <span className="badge badge-teal">Data Handling</span>
               </div>
+              <h3 style={{ fontSize: '1.2rem' }}>Thoughtful Handling of Your Information.</h3>
+              <p style={{ color: 'var(--text-secondary)', marginTop: '0.55rem', fontSize: '0.93rem' }}>
+                TURNORA stores only the account profile fields needed for sign-in (name, email,
+                Google ID, profile image, role), clinic directory details, and queue token
+                timestamps. No medical records, diagnoses, or clinical notes are collected.
+              </p>
+            </div>
+          </div>
+
+          {/* Section E – User Trust */}
+          <div className="card-soft" style={{ marginTop: '1.5rem', padding: '1.75rem 2rem' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.55rem' }}>
+              <ShieldCheck size={22} color="var(--teal-primary)" />
+              <h3 style={{ fontSize: '1.25rem' }}>
+                Technology Should Make Healthcare Simpler, Not Less Trustworthy.
+              </h3>
+            </div>
+            <p style={{ color: 'var(--text-secondary)', fontSize: '0.94rem', maxWidth: '78ch' }}>
+              Clear account access, role boundaries, and focused queue-only data handling keep
+              TURNORA transparent for both patients and clinic teams. Socket.IO room subscriptions
+              also verify authenticated sessions and restrict clinic staff rooms to the clinic
+              owner.
+            </p>
+          </div>
+
+          {/* Section F – Closing Message */}
+          <div
+            className="card"
+            style={{
+              marginTop: '1.5rem',
+              display: 'flex',
+              flexWrap: 'wrap',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: '1.25rem',
+              padding: '1.75rem 2rem'
+            }}
+          >
+            <div>
+              <h3 style={{ fontSize: '1.35rem' }}>Experience TURNORA With Confidence.</h3>
+              <p style={{ color: 'var(--text-secondary)', marginTop: '0.35rem', maxWidth: '58ch' }}>
+                Explore a more organized clinic queue experience through a platform designed around
+                convenience, clarity and responsible access.
+              </p>
+            </div>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem' }}>
+              <Link to="/login" className="btn btn-secondary btn-lg">
+                Sign In
+              </Link>
+              <Link to="/signup" className="btn btn-primary btn-lg">
+                Get Started <ArrowRight size={18} />
+              </Link>
             </div>
           </div>
         </div>
