@@ -110,10 +110,10 @@ export function Navbar() {
             </>
           ) : (
             <>
-              <Link to="/login" className="btn btn-ghost btn-sm">
+              <Link to="/login" className="btn btn-ghost btn-sm nav-desktop-only-auth">
                 Sign In
               </Link>
-              <Link to="/signup" className="btn btn-primary btn-sm">
+              <Link to="/signup" className="btn btn-primary btn-sm nav-desktop-only-auth">
                 Get Started
               </Link>
               <button
@@ -160,6 +160,22 @@ export function Navbar() {
           >
             Security
           </a>
+          <div className="mobile-drawer-actions">
+            <Link
+              to="/login"
+              className="btn btn-ghost"
+              onClick={() => setMenuOpen(false)}
+            >
+              Sign In
+            </Link>
+            <Link
+              to="/signup"
+              className="btn btn-primary"
+              onClick={() => setMenuOpen(false)}
+            >
+              Get Started
+            </Link>
+          </div>
         </div>
       )}
     </header>

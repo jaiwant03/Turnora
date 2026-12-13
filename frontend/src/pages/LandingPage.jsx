@@ -154,14 +154,7 @@ export function LandingPage() {
                   OPEN
                 </span>
               </div>
-              <div
-                style={{
-                  display: 'grid',
-                  gridTemplateColumns: 'repeat(4, minmax(0, 1fr))',
-                  gap: '0.75rem',
-                  alignItems: 'center'
-                }}
-              >
+              <div className="hero-token-metrics">
                 <div>
                   <div style={{ fontSize: '0.75rem', opacity: 0.85 }}>Token</div>
                   <div style={{ fontSize: '1.65rem', fontWeight: 800 }}>
