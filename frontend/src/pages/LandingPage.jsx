@@ -75,7 +75,7 @@ export function LandingPage() {
                   Live Queue Updates
                 </div>
                 <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', marginTop: '0.2rem' }}>
-                  Real-time Socket.IO status sync
+                  Real-time queue status updates
                 </div>
               </div>
               <div className="card" style={{ padding: '0.95rem 1rem', boxShadow: 'var(--shadow-xs)' }}>
@@ -366,7 +366,7 @@ export function LandingPage() {
                 },
                 {
                   title: 'Connected Workflows',
-                  desc: 'Patient screens and receptionist actions stay synchronized via Socket.IO.'
+                  desc: 'Patient screens and receptionist actions stay synchronized in real time.'
                 }
               ].map((val) => (
                 <div key={val.title} className="card" style={{ padding: '1.15rem' }}>
@@ -493,7 +493,7 @@ export function LandingPage() {
                 {
                   step: 4,
                   title: 'Keep the Queue Updated',
-                  desc: 'The system updates relevant queue information using the existing backend and Socket.IO.'
+                  desc: 'The system updates relevant queue information automatically in real time.'
                 }
               ].map((item) => (
                 <div key={item.step} className="card card-interactive">
@@ -609,8 +609,8 @@ export function LandingPage() {
               Stay Connected as the Queue Moves.
             </h3>
             <p style={{ color: 'var(--text-secondary)', marginBottom: '1.25rem' }}>
-              When a clinic receptionist updates the queue, TURNORA broadcasts the latest queue
-              snapshot to connected patient browsers via Socket.IO.
+              When a clinic receptionist updates the queue, TURNORA updates connected patient
+              screens automatically.
             </p>
             <div className="grid-4">
               {[
@@ -619,11 +619,11 @@ export function LandingPage() {
                   text: 'Clinic receptionist calls the next patient.'
                 },
                 {
-                  badge: '2 • MongoDB Update',
-                  text: 'The queue progresses and persists the updated token state.'
+                  badge: '2 • Queue Update',
+                  text: 'The queue progresses and records the updated token state.'
                 },
                 {
-                  badge: '3 • Socket.IO Broadcast',
+                  badge: '3 • Live Sync',
                   text: 'Relevant patient queue information updates automatically.'
                 },
                 {
@@ -872,7 +872,7 @@ export function LandingPage() {
               <Radio size={22} color="var(--teal-primary)" />
               <h3 style={{ marginTop: '0.75rem', fontSize: '1.02rem' }}>Live Queue Tracking</h3>
               <p style={{ marginTop: '0.35rem', fontSize: '0.88rem', color: 'var(--text-secondary)' }}>
-                Socket.IO updates reflect called, serving, paused, or closed queue changes live.
+                Live updates reflect called, serving, paused, or closed queue changes immediately.
               </p>
             </div>
             <div className="card">
@@ -909,9 +909,8 @@ export function LandingPage() {
               </div>
               <h3 style={{ fontSize: '1.2rem' }}>Secure Access Starts With Your Account.</h3>
               <p style={{ color: 'var(--text-secondary)', marginTop: '0.55rem', fontSize: '0.93rem' }}>
-                Users sign in through Google Identity Services. The Express backend verifies the
-                Google ID token signature and audience against the configured Google Client ID before
-                issuing an HTTP-only JWT session cookie.
+                Users sign in through Google, and TURNORA verifies your account identity before
+                starting a protected session.
               </p>
             </div>
 
@@ -923,9 +922,9 @@ export function LandingPage() {
               </div>
               <h3 style={{ fontSize: '1.2rem' }}>Relevant Access for Every Role.</h3>
               <p style={{ color: 'var(--text-secondary)', marginTop: '0.55rem', fontSize: '0.93rem' }}>
-                TURNORA distinguishes between Patient accounts and Clinic Owner accounts. Backend
-                role middleware and frontend protected routes keep clinic queue desk actions
-                restricted to clinic owners and patient token actions restricted to patients.
+                TURNORA distinguishes between Patient accounts and Clinic Owner accounts. Account
+                permissions keep clinic queue desk actions restricted to clinic owners and personal
+                token actions restricted to patients.
               </p>
             </div>
 
@@ -948,10 +947,10 @@ export function LandingPage() {
                 }}
               >
                 {[
-                  'Protected routes and JWT authentication middleware on private APIs',
-                  'Clinic and token ownership checks before updates or deletions',
-                  'Zod request validation and recursive input key sanitization',
-                  'Helmet headers, CORS origin allowlisting, and API rate limiting'
+                  'Protected screens and verified sessions for every signed-in user',
+                  'Clinic and token ownership checks before any updates are saved',
+                  'Strict input checks before queue or clinic changes are accepted',
+                  'Request rate limits and protected session handling across the platform'
                 ].map((item) => (
                   <li key={item} style={{ display: 'flex', alignItems: 'center', gap: '0.55rem' }}>
                     <CheckCircle2 size={16} color="var(--teal-primary)" style={{ flexShrink: 0 }} />
@@ -969,8 +968,8 @@ export function LandingPage() {
               </div>
               <h3 style={{ fontSize: '1.2rem' }}>Thoughtful Handling of Your Information.</h3>
               <p style={{ color: 'var(--text-secondary)', marginTop: '0.55rem', fontSize: '0.93rem' }}>
-                TURNORA stores only the account profile fields needed for sign-in (name, email,
-                Google ID, profile image, role), clinic directory details, and queue token
+                TURNORA stores only the basic profile fields needed for sign-in (name, email,
+                profile image, and account role), clinic directory details, and queue token
                 timestamps. No medical records, diagnoses, or clinical notes are collected.
               </p>
             </div>
@@ -986,8 +985,8 @@ export function LandingPage() {
             </div>
             <p style={{ color: 'var(--text-secondary)', fontSize: '0.94rem', maxWidth: '78ch' }}>
               Clear account access, role boundaries, and focused queue-only data handling keep
-              TURNORA transparent for both patients and clinic teams. Socket.IO room subscriptions
-              also verify authenticated sessions and restrict clinic staff rooms to the clinic
+              TURNORA transparent for both patients and clinic teams. Live queue updates are also
+              scoped to signed-in sessions so clinic staff views remain restricted to the clinic
               owner.
             </p>
           </div>
