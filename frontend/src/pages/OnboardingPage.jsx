@@ -85,7 +85,7 @@ export function OnboardingPage() {
   return (
     <AppLayout>
       <div className="auth-shell">
-        <div className="container" style={{ maxWidth: '1020px' }}>
+        <div className="container">
           <div className="auth-split">
             <div className="auth-visual-pane">
               <TurnoraLogo size={36} variant="light" />
