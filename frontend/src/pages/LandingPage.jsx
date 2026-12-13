@@ -456,13 +456,25 @@ export function LandingPage() {
               />
               <div>
                 <span className="badge badge-teal">Operational Focus</span>
-                <h3 style={{ fontSize: '1.35rem', marginTop: '0.75rem' }}>
+                <h3 style={{ fontSize: '1.45rem', marginTop: '0.75rem' }}>
                   Built for real clinic reception workflows
                 </h3>
-                <p style={{ color: 'var(--text-secondary)', marginTop: '0.5rem' }}>
+                <p style={{ color: 'var(--text-secondary)', marginTop: '0.55rem', fontSize: '0.95rem' }}>
                   No bloated analytics clutter—just the active patient, the waiting line, and fast
                   status transitions backed by MongoDB.
                 </p>
+                <div style={{ display: 'grid', gap: '0.65rem', marginTop: '1.15rem' }}>
+                  {[
+                    'Prominent Active Patient card with Call Next, Serve, Complete, and Skip',
+                    'Sequential Waiting Queue list with real-time join updates',
+                    'One-click Pause, Resume, and Close Daily Session controls'
+                  ].map((item) => (
+                    <div key={item} style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
+                      <CheckCircle2 size={17} color="var(--teal-primary)" style={{ flexShrink: 0 }} />
+                      <span style={{ fontSize: '0.92rem', fontWeight: 500 }}>{item}</span>
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
           </div>
@@ -495,31 +507,31 @@ export function LandingPage() {
               </div>
             </div>
 
-            <div className="grid-3">
-              <div style={{ display: 'flex', gap: '0.65rem', alignItems: 'flex-start' }}>
-                <Lock size={18} color="var(--teal-primary)" style={{ marginTop: '3px', flexShrink: 0 }} />
+            <div className="grid-3" style={{ gap: '1.25rem' }}>
+              <div className="card-soft" style={{ padding: '1.25rem', display: 'flex', gap: '0.75rem', alignItems: 'flex-start' }}>
+                <Lock size={19} color="var(--teal-primary)" style={{ marginTop: '2px', flexShrink: 0 }} />
                 <div>
-                  <strong style={{ fontSize: '0.96rem' }}>Server-Verified Google Sign-In</strong>
-                  <p style={{ color: 'var(--text-secondary)', fontSize: '0.88rem', marginTop: '0.2rem' }}>
+                  <strong style={{ fontSize: '0.98rem' }}>Server-Verified Google Sign-In</strong>
+                  <p style={{ color: 'var(--text-secondary)', fontSize: '0.88rem', marginTop: '0.3rem' }}>
                     Google ID tokens are verified on the backend and exchanged for HTTP-only JWT
                     session cookies.
                   </p>
                 </div>
               </div>
-              <div style={{ display: 'flex', gap: '0.65rem', alignItems: 'flex-start' }}>
-                <Lock size={18} color="var(--teal-primary)" style={{ marginTop: '3px', flexShrink: 0 }} />
+              <div className="card-soft" style={{ padding: '1.25rem', display: 'flex', gap: '0.75rem', alignItems: 'flex-start' }}>
+                <Lock size={19} color="var(--teal-primary)" style={{ marginTop: '2px', flexShrink: 0 }} />
                 <div>
-                  <strong style={{ fontSize: '0.96rem' }}>Minimal Data Scope</strong>
-                  <p style={{ color: 'var(--text-secondary)', fontSize: '0.88rem', marginTop: '0.2rem' }}>
+                  <strong style={{ fontSize: '0.98rem' }}>Minimal Data Scope</strong>
+                  <p style={{ color: 'var(--text-secondary)', fontSize: '0.88rem', marginTop: '0.3rem' }}>
                     Only account identity and queue token timestamps are persisted in MongoDB.
                   </p>
                 </div>
               </div>
-              <div style={{ display: 'flex', gap: '0.65rem', alignItems: 'flex-start' }}>
-                <Lock size={18} color="var(--teal-primary)" style={{ marginTop: '3px', flexShrink: 0 }} />
+              <div className="card-soft" style={{ padding: '1.25rem', display: 'flex', gap: '0.75rem', alignItems: 'flex-start' }}>
+                <Lock size={19} color="var(--teal-primary)" style={{ marginTop: '2px', flexShrink: 0 }} />
                 <div>
-                  <strong style={{ fontSize: '0.96rem' }}>Role & Room Authorization</strong>
-                  <p style={{ color: 'var(--text-secondary)', fontSize: '0.88rem', marginTop: '0.2rem' }}>
+                  <strong style={{ fontSize: '0.98rem' }}>Role & Room Authorization</strong>
+                  <p style={{ color: 'var(--text-secondary)', fontSize: '0.88rem', marginTop: '0.3rem' }}>
                     Socket.IO rooms and API routes enforce clinic ownership and patient token
                     boundaries.
                   </p>
