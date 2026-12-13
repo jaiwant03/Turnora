@@ -416,15 +416,16 @@ export function LandingPage() {
               { badge: 'CALLED', cls: 'badge-amber', desc: 'Reception alerts the patient to approach desk.' },
               { badge: 'SERVING', cls: 'badge-teal', desc: 'Patient is currently in consultation.' },
               { badge: 'COMPLETED', cls: 'badge-emerald', desc: 'Visit finished; next waiting token advances.' }
-            ].map((step) => (
+            ].map((step, index) => (
               <div
                 key={step.badge}
-                className="card"
+                className="card card-bubble"
                 style={{
-                  padding: '1.25rem',
+                  padding: '1.35rem 1.25rem',
                   display: 'flex',
                   flexDirection: 'column',
-                  alignItems: 'center'
+                  alignItems: 'center',
+                  animationDelay: `${index * 0.35}s`
                 }}
               >
                 <span className={`badge ${step.cls}`}>{step.badge}</span>
