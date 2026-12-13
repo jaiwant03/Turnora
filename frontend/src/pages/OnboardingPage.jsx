@@ -2,8 +2,10 @@ import { GoogleLogin } from '@react-oauth/google';
 import { Building2, UserCheck } from 'lucide-react';
 import { useState } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
+import heroClinicImg from '../assets/hero-clinic.jpg';
 import { ErrorBanner } from '../components/ErrorBanner';
 import { LoadingSpinner } from '../components/LoadingSpinner';
+import { TurnoraLogo } from '../components/TurnoraLogo';
 import { useAuth } from '../context/AuthContext';
 import { AppLayout } from '../layouts/AppLayout';
 import { loginWithGoogle } from '../services/authService';
@@ -82,156 +84,199 @@ export function OnboardingPage() {
 
   return (
     <AppLayout>
-      <div className="container" style={{ maxWidth: '560px', padding: '3.5rem 1.25rem' }}>
-        <div className="card">
-          <div style={{ textAlign: 'center', marginBottom: '1.5rem' }}>
-            <span className="badge badge-teal">Account Setup</span>
-            <h1 style={{ fontSize: '1.75rem', marginTop: '0.75rem' }}>
-              {onboardingState ? 'Complete Your Profile' : 'Get Started with TURNORA'}
-            </h1>
-            <p style={{ color: 'var(--text-secondary)', marginTop: '0.45rem', fontSize: '0.94rem' }}>
-              Choose how you will use TURNORA. Returning users are signed in automatically.
-            </p>
-          </div>
-
-          {error && (
-            <div style={{ marginBottom: '1.25rem' }}>
-              <ErrorBanner message={error} onDismiss={() => setError('')} />
-            </div>
-          )}
-
-          {/* Role Selection */}
-          <div className="form-grid" style={{ marginBottom: '1.25rem' }}>
-            <span className="form-label">Select Your Role</span>
-            <div className="grid-2" style={{ gap: '0.85rem' }}>
-              <button
-                type="button"
-                onClick={() => setRole(USER_ROLES.PATIENT)}
-                className="card"
+      <div className="auth-shell">
+        <div className="container" style={{ maxWidth: '1020px' }}>
+          <div className="auth-split">
+            <div className="auth-visual-pane">
+              <TurnoraLogo size={36} variant="light" />
+              <span className="badge badge-teal" style={{ width: 'fit-content' }}>
+                {onboardingState ? 'Step 2 of 2 • Confirm Profile' : 'Quick Setup'}
+              </span>
+              <h2 style={{ fontSize: '1.65rem' }}>
+                Set up your TURNORA account in seconds.
+              </h2>
+              <p style={{ color: 'var(--text-secondary)', fontSize: '0.94rem' }}>
+                Choose whether you are visiting a clinic or managing patient queues. Returning users
+                sign in automatically.
+              </p>
+              <img
+                src={heroClinicImg}
+                alt="Modern clinic reception with digital queue check-in"
                 style={{
-                  textAlign: 'left',
-                  cursor: 'pointer',
-                  padding: '1rem',
-                  borderColor:
-                    role === USER_ROLES.PATIENT ? 'var(--teal-400)' : 'var(--border-subtle)',
-                  background:
-                    role === USER_ROLES.PATIENT ? 'var(--teal-glow)' : 'var(--bg-secondary)'
+                  borderRadius: 'var(--radius-lg)',
+                  border: '1px solid var(--border-subtle)',
+                  marginTop: '0.35rem'
                 }}
-              >
-                <UserCheck size={22} color="var(--teal-400)" />
-                <div style={{ fontWeight: 700, marginTop: '0.5rem' }}>Patient</div>
-                <div style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', marginTop: '0.2rem' }}>
-                  Join clinic queues & track your digital token live.
-                </div>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setRole(USER_ROLES.CLINIC_OWNER)}
-                className="card"
-                style={{
-                  textAlign: 'left',
-                  cursor: 'pointer',
-                  padding: '1rem',
-                  borderColor:
-                    role === USER_ROLES.CLINIC_OWNER ? 'var(--teal-400)' : 'var(--border-subtle)',
-                  background:
-                    role === USER_ROLES.CLINIC_OWNER ? 'var(--teal-glow)' : 'var(--bg-secondary)'
-                }}
-              >
-                <Building2 size={22} color="var(--teal-400)" />
-                <div style={{ fontWeight: 700, marginTop: '0.5rem' }}>Clinic Owner</div>
-                <div style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', marginTop: '0.2rem' }}>
-                  Register your clinic & operate live daily queues.
-                </div>
-              </button>
+              />
             </div>
-          </div>
 
-          {onboardingState ? (
-            <form onSubmit={handleOnboardingSubmit} className="form-grid">
-              <div className="form-field">
-                <label className="form-label" htmlFor="onboarding-email">
-                  Verified Google Email
-                </label>
-                <input
-                  id="onboarding-email"
-                  className="form-input"
-                  value={onboardingState.profile?.email || ''}
-                  disabled
-                />
-              </div>
-              <div className="form-field">
-                <label className="form-label" htmlFor="onboarding-name">
-                  Display Name
-                </label>
-                <input
-                  id="onboarding-name"
-                  className="form-input"
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  placeholder="Your full name"
-                  required
-                  minLength={2}
-                  maxLength={100}
-                />
-              </div>
-              <button
-                type="submit"
-                className="btn btn-primary btn-lg"
-                disabled={submitting}
-              >
-                {submitting ? 'Creating Account...' : 'Complete Registration'}
-              </button>
-            </form>
-          ) : (
-            <div className="form-grid">
-              <div className="form-field">
-                <label className="form-label" htmlFor="signup-name">
-                  Display Name (optional, defaults to Google name)
-                </label>
-                <input
-                  id="signup-name"
-                  className="form-input"
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  placeholder="Enter your name"
-                  maxLength={100}
-                />
+            <div className="auth-form-pane">
+              <div style={{ marginBottom: '1.25rem' }}>
+                <h1 style={{ fontSize: '1.75rem' }}>
+                  {onboardingState ? 'Complete Your Profile' : 'Get Started with TURNORA'}
+                </h1>
+                <p style={{ color: 'var(--text-secondary)', marginTop: '0.35rem', fontSize: '0.93rem' }}>
+                  Select your role below to continue.
+                </p>
               </div>
 
-              {!GOOGLE_CLIENT_ID ? (
-                <ErrorBanner message="Google Sign-In is not configured. Set VITE_GOOGLE_CLIENT_ID in frontend/.env." />
-              ) : submitting ? (
-                <LoadingSpinner message="Creating your account..." />
-              ) : (
-                <div style={{ display: 'flex', justifyContent: 'center', padding: '0.5rem 0' }}>
-                  <GoogleLogin
-                    onSuccess={handleDirectGoogleSignup}
-                    onError={() => setError('Google sign-up was cancelled or failed.')}
-                    theme="filled_black"
-                    size="large"
-                    shape="pill"
-                    text="signup_with"
-                  />
+              {error && (
+                <div style={{ marginBottom: '1.25rem' }}>
+                  <ErrorBanner message={error} onDismiss={() => setError('')} />
                 </div>
               )}
-            </div>
-          )}
 
-          <p
-            style={{
-              textAlign: 'center',
-              marginTop: '1.25rem',
-              fontSize: '0.9rem',
-              color: 'var(--text-secondary)'
-            }}
-          >
-            Already have an account?{' '}
-            <Link to="/login" style={{ color: 'var(--teal-400)', fontWeight: 600 }}>
-              Sign in
-            </Link>
-          </p>
+              <div className="form-grid" style={{ marginBottom: '1.25rem' }}>
+                <span className="form-label">Select Your Role</span>
+                <div className="grid-2" style={{ gap: '0.85rem' }}>
+                  <button
+                    type="button"
+                    onClick={() => setRole(USER_ROLES.PATIENT)}
+                    className="card"
+                    style={{
+                      textAlign: 'left',
+                      cursor: 'pointer',
+                      padding: '1rem',
+                      boxShadow: 'none',
+                      borderColor:
+                        role === USER_ROLES.PATIENT
+                          ? 'var(--teal-primary)'
+                          : 'var(--border-subtle)',
+                      background:
+                        role === USER_ROLES.PATIENT ? 'var(--bg-soft)' : '#FFFFFF'
+                    }}
+                  >
+                    <UserCheck size={22} color="var(--teal-primary)" />
+                    <div style={{ fontWeight: 700, marginTop: '0.5rem' }}>Patient</div>
+                    <div
+                      style={{
+                        fontSize: '0.82rem',
+                        color: 'var(--text-secondary)',
+                        marginTop: '0.2rem'
+                      }}
+                    >
+                      Join clinics and follow your queue without waiting blindly.
+                    </div>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setRole(USER_ROLES.CLINIC_OWNER)}
+                    className="card"
+                    style={{
+                      textAlign: 'left',
+                      cursor: 'pointer',
+                      padding: '1rem',
+                      boxShadow: 'none',
+                      borderColor:
+                        role === USER_ROLES.CLINIC_OWNER
+                          ? 'var(--teal-primary)'
+                          : 'var(--border-subtle)',
+                      background:
+                        role === USER_ROLES.CLINIC_OWNER ? 'var(--bg-soft)' : '#FFFFFF'
+                    }}
+                  >
+                    <Building2 size={22} color="var(--teal-primary)" />
+                    <div style={{ fontWeight: 700, marginTop: '0.5rem' }}>Clinic Owner</div>
+                    <div
+                      style={{
+                        fontSize: '0.82rem',
+                        color: 'var(--text-secondary)',
+                        marginTop: '0.2rem'
+                      }}
+                    >
+                      Manage patient queues with a simpler digital workflow.
+                    </div>
+                  </button>
+                </div>
+              </div>
+
+              {onboardingState ? (
+                <form onSubmit={handleOnboardingSubmit} className="form-grid">
+                  <div className="form-field">
+                    <label className="form-label" htmlFor="onboarding-email">
+                      Verified Google Email
+                    </label>
+                    <input
+                      id="onboarding-email"
+                      className="form-input"
+                      value={onboardingState.profile?.email || ''}
+                      disabled
+                    />
+                  </div>
+                  <div className="form-field">
+                    <label className="form-label" htmlFor="onboarding-name">
+                      Display Name
+                    </label>
+                    <input
+                      id="onboarding-name"
+                      className="form-input"
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      placeholder="Your full name"
+                      required
+                      minLength={2}
+                      maxLength={100}
+                    />
+                  </div>
+                  <button
+                    type="submit"
+                    className="btn btn-primary btn-lg"
+                    disabled={submitting}
+                  >
+                    {submitting ? 'Creating Account...' : 'Complete Registration'}
+                  </button>
+                </form>
+              ) : (
+                <div className="form-grid">
+                  <div className="form-field">
+                    <label className="form-label" htmlFor="signup-name">
+                      Display Name (optional, defaults to Google name)
+                    </label>
+                    <input
+                      id="signup-name"
+                      className="form-input"
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      placeholder="Enter your name"
+                      maxLength={100}
+                    />
+                  </div>
+
+                  {!GOOGLE_CLIENT_ID ? (
+                    <ErrorBanner message="Google Sign-In is not configured. Set VITE_GOOGLE_CLIENT_ID in frontend/.env." />
+                  ) : submitting ? (
+                    <LoadingSpinner message="Creating your account..." />
+                  ) : (
+                    <div style={{ display: 'flex', justifyContent: 'center', padding: '0.5rem 0' }}>
+                      <GoogleLogin
+                        onSuccess={handleDirectGoogleSignup}
+                        onError={() => setError('Google sign-up was cancelled or failed.')}
+                        theme="outline"
+                        size="large"
+                        shape="pill"
+                        text="signup_with"
+                      />
+                    </div>
+                  )}
+                </div>
+              )}
+
+              <p
+                style={{
+                  textAlign: 'center',
+                  marginTop: '1.25rem',
+                  fontSize: '0.9rem',
+                  color: 'var(--text-secondary)'
+                }}
+              >
+                Already have an account?{' '}
+                <Link to="/login" style={{ color: 'var(--teal-primary)', fontWeight: 700 }}>
+                  Sign in
+                </Link>
+              </p>
+            </div>
+          </div>
         </div>
       </div>
     </AppLayout>
