@@ -872,7 +872,7 @@ select {
 
 .auth-split {
   display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
+  grid-template-columns: 1fr 1fr;
   width: 100%;
   min-height: calc(100svh - 73px);
   background: #ffffff;
@@ -884,7 +884,7 @@ select {
 
 .auth-visual-pane {
   background: linear-gradient(160deg, var(--bg-soft) 0%, #e1f2eb 100%);
-  padding: 2.25rem clamp(1.5rem, 3.5vw, 3rem);
+  padding: 2.25rem clamp(1.5rem, 4vw, 3.5rem);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -897,6 +897,7 @@ select {
   flex-direction: column;
   justify-content: center;
   width: 100%;
+  max-width: 100%;
 }
 
 /* Patient & Clinic Operational Shells */

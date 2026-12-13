@@ -106,11 +106,11 @@ export function OnboardingPage() {
           </div>
 
           <div className="auth-form-pane">
-              <div style={{ marginBottom: '1.25rem' }}>
-                <h1 style={{ fontSize: '1.75rem' }}>
+              <div style={{ marginBottom: '1.5rem' }}>
+                <h1 style={{ fontSize: '2.05rem' }}>
                   {onboardingState ? 'Complete Your Profile' : 'Get Started with TURNORA'}
                 </h1>
-                <p style={{ color: 'var(--text-secondary)', marginTop: '0.35rem', fontSize: '0.93rem' }}>
+                <p style={{ color: 'var(--text-secondary)', marginTop: '0.45rem', fontSize: '0.98rem' }}>
                   Select your role below to continue.
                 </p>
               </div>
@@ -131,7 +131,7 @@ export function OnboardingPage() {
                     style={{
                       textAlign: 'left',
                       cursor: 'pointer',
-                      padding: '1rem',
+                      padding: '1.35rem',
                       boxShadow: 'none',
                       borderColor:
                         role === USER_ROLES.PATIENT
@@ -161,7 +161,7 @@ export function OnboardingPage() {
                     style={{
                       textAlign: 'left',
                       cursor: 'pointer',
-                      padding: '1rem',
+                      padding: '1.35rem',
                       boxShadow: 'none',
                       borderColor:
                         role === USER_ROLES.CLINIC_OWNER
