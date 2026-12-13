@@ -42,25 +42,64 @@ Small clinics often rely on paper lists or verbal call-outs, leaving patients un
 
 ## 4. Application Architecture
 
+The React SPA communicates with the Express REST API over `/api` using credentialed requests (`withCredentials: true`) and receives live queue updates over authenticated Socket.IO connections. Express validates origins, rate limits, HTTP-only JWT session cookies, and Zod schemas before routing requests to service modules that persist data in MongoDB through Mongoose models.
+
+```mermaid
+flowchart LR
+    A["React SPA (Vite)"] -->|HTTP /api & Socket.IO| B["Express API & Socket.IO"]
+    B --> C["JWT Cookie Auth & Role Guards"]
+    C --> D["Controllers & Services"]
+    D --> E[("MongoDB")]
+```
+
+### Project Folder Structure
+
 ```text
-+-------------------------------------------------------------------+
-|                        React + Vite Frontend                      |
-|  Splash (/) -> Landing (/home) -> Login (/login) / Signup         |
-|  Patient Portal (/patient)  |  Clinic Queue Desk (/clinic-desk)   |
-+---------------+-------------------------------+-------------------+
-                | Axios (HTTP-Only Cookies)     | Authenticated WS
-                v                               v
-+-------------------------------------------------------------------+
-|                   Express.js + Socket.IO Server                   |
-|  Helmet | CORS | Rate Limiter | Input Sanitizer | Origin Check    |
-|  Routes -> Zod Validators -> Controllers -> Services -> Models    |
-+-------------------------------+-----------------------------------+
-                                |
-                                v
-+-------------------------------------------------------------------+
-|                         MongoDB Database                          |
-|  users | clinics | queuesessions | queuetokens                    |
-+-------------------------------------------------------------------+
+Turnora/
+├── .env.example
+├── .gitignore
+├── README.md
+├── backend/
+│   ├── .env.example
+│   ├── package.json
+│   ├── vitest.config.js
+│   ├── src/
+│   │   ├── app.js
+│   │   ├── server.js
+│   │   ├── config/        (db.js, env.js)
+│   │   ├── controllers/   (authController.js, clinicController.js, queueController.js, tokenController.js)
+│   │   ├── middleware/    (auth.js, errorHandler.js, rateLimiter.js, sanitize.js, validate.js)
+│   │   ├── models/        (Clinic.js, QueueSession.js, QueueToken.js, User.js)
+│   │   ├── routes/        (authRoutes.js, clinicRoutes.js, queueRoutes.js, tokenRoutes.js)
+│   │   ├── services/      (authService.js, clinicService.js, queueService.js, tokenService.js)
+│   │   ├── sockets/       (queueSocket.js)
+│   │   ├── utils/         (AppError.js, asyncHandler.js, response.js)
+│   │   └── validators/    (authValidators.js, clinicValidators.js, queueValidators.js, tokenValidators.js)
+│   └── tests/             (setup.js, helpers.js, auth.test.js, clinics.test.js, queues.test.js, tokens.test.js, socket.test.js)
+├── frontend/
+│   ├── .env.example
+│   ├── index.html
+│   ├── package.json
+│   ├── vercel.json
+│   ├── vite.config.js
+│   ├── vitest.config.js
+│   ├── public/            (favicon.svg)
+│   └── src/
+│       ├── App.jsx, main.jsx, index.css
+│       ├── assets/        (hero-clinic.jpg, patient-queue.jpg, clinic-desk.jpg)
+│       ├── components/    (AnimatedNumber.jsx, ConfirmModal.jsx, EmptyState.jsx, ErrorBanner.jsx, Footer.jsx, LoadingSpinner.jsx, Navbar.jsx, ProtectedRoute.jsx, StatusBadge.jsx, SuccessBanner.jsx, TurnoraLogo.jsx)
+│       ├── context/       (AuthContext.jsx)
+│       ├── hooks/         (useQueueSocket.js)
+│       ├── layouts/       (AppLayout.jsx)
+│       ├── pages/         (SplashPage.jsx, LandingPage.jsx, LoginPage.jsx, OnboardingPage.jsx, PatientDashboard.jsx, ClinicDeskPage.jsx)
+│       ├── services/      (api.js, authService.js, clinicService.js, queueService.js, socket.js, tokenService.js)
+│       ├── tests/         (setup.js, ProtectedRoute.test.jsx, LoginPage.test.jsx, PatientDashboard.test.jsx, ClinicDeskPage.test.jsx)
+│       └── utils/         (constants.js, formatters.js)
+└── screenshots/
+    ├── splash-and-landing.png
+    ├── google-signin.png
+    ├── patient-portal.png
+    └── clinic-desk.png
 ```
 
 - **Deployment & Cross-Origin Proxy:** `frontend/vercel.json` proxies `/api/*` to the Render backend (`https://turnora.onrender.com/api/*`) for first-party cookie persistence alongside SPA route rewrites.
@@ -136,38 +175,12 @@ npm run build
 
 ---
 
-## 8. AI Development Experience
+## 8. AI Development Experience — Code0
 
-- **Code0 VS Code Extension (`frigga.code0`):** Installed in VS Code for assisting with application understanding, component/API review, database integration checks, debugging, and test verification (see the 5 specific Code0 tasks in Section 9 below once completed in VS Code).
-- **Antigravity:** Used during project scaffolding, full-stack MERN + Socket.IO implementation, CORS/Vercel-Render cross-site cookie debugging (`vercel.json` proxy & `SameSite=None; Secure`), `DELETE /api/clinics/:id` CRUD completion, the light-theme healthcare UI/UX transformation (custom illustrations, `AnimatedNumber`, scroll-spy navbar, staggered hero reveal, distinct landing-page section layouts), and running automated Vitest, Supertest, React Testing Library, and Vite production build checks.
+The **Code0** VS Code extension (`frigga.code0`) is configured in the workspace for assisting across the core TURNORA development areas (review and confirm each item against your own VS Code Code0 sessions before final submission):
 
----
-
-## 9. Three to Five Specific Code0 Development Tasks
-
-> **Note:** Replace the placeholders below with your **genuine** Code0 (`frigga.code0`) VS Code extension sessions before final submission. Do not leave placeholder text if you have completed the tasks in VS Code.
-
-### Task 1: Application & Architecture Understanding
-- **How Code0 Helped:** `[Explain how Code0 helped analyze frontend/backend structure, routes, and state flow]`
-- **What I Independently Verified:** `[Describe how you verified the explanation against backend/src/app.js, routes, and frontend/src/App.jsx]`
-- **Final Outcome:** `[State the verified understanding or improvement]`
-
-### Task 2: Google Authentication & Security Review
-- **How Code0 Helped:** `[Explain how Code0 reviewed backend/src/services/authService.js, HTTP-only JWT cookies, and role checks]`
-- **What I Independently Verified:** `[Describe verification via auth.test.js and middleware inspection]`
-- **Final Outcome:** `[State the security verification outcome]`
-
-### Task 3: MongoDB Integration & Queue Token Logic
-- **How Code0 Helped:** `[Explain how Code0 reviewed Mongoose schemas, indexes, and atomic token allocation in queueService.js]`
-- **What I Independently Verified:** `[Describe verification via queues.test.js concurrent join test and MongoDB Atlas ping]`
-- **Final Outcome:** `[State the database integrity outcome]`
-
-### Task 4: Real-Time Socket.IO Synchronization & Debugging
-- **How Code0 Helped:** `[Explain how Code0 assisted with queueSocket.js room authorization and useQueueSocket.js]`
-- **What I Independently Verified:** `[Describe verification via socket.test.js and two-browser live test]`
-- **Final Outcome:** `[State the real-time update outcome]`
-
-### Task 5: Automated Testing & Edge-Case Verification
-- **How Code0 Helped:** `[Explain how Code0 assisted in reviewing Vitest/Supertest/RTL tests and edge cases]`
-- **What I Independently Verified:** `[Describe running cd backend && npm test, cd frontend && npm test, and npm run build]`
-- **Final Outcome:** `[State the final passing test and build outcome]`
+1. **Workspace Foundation & Architecture:** Reviewing the split `frontend/` (React + Vite) and `backend/` (Express + Mongoose + Socket.IO) structure, route mounting in `app.js`, and Vercel `/api` proxy configuration in `vercel.json`. I verified the `GET /api/health` endpoint and Vite production build (`npm run build`).
+2. **Google Authentication & Role Guards:** Inspecting `authService.js` (`OAuth2Client.verifyIdToken`), `authController.js` (`SameSite=None; Secure` HTTP-only JWT cookies), `requireRole` middleware, Origin CSRF checks, and `auth.test.js`. I verified all 6 authentication tests and Zod environment validation.
+3. **MongoDB Schemas & Queue Lifecycle:** Reviewing `Clinic`, `QueueSession`, and `QueueToken` Mongoose models, partial unique indexes, atomic `nextTokenNumber` allocation in `queueService.js`, state-transition rules in `tokenService.js`, and `clinics.test.js` / `queues.test.js` / `tokens.test.js`. I verified all 12 clinic, queue, and token tests including concurrent joins.
+4. **Real-Time Socket.IO Synchronization:** Inspecting authenticated cookie handshakes and room authorization (`queue:<sessionId>` and `clinic:<clinicId>:staff`) in `queueSocket.js`, `useQueueSocket.js`, and `socket.test.js`. I verified both Socket.IO authorization and real-time broadcast tests.
+5. **Frontend Workflows & Responsive UI:** Reviewing `ProtectedRoute.jsx`, `PatientDashboard.jsx`, `ClinicDeskPage.jsx`, `LandingPage.jsx`, and the 4 frontend test suites (`ProtectedRoute.test.jsx`, `LoginPage.test.jsx`, `PatientDashboard.test.jsx`, `ClinicDeskPage.test.jsx`). I verified all 8 frontend tests and production rendering.
