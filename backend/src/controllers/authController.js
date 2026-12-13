@@ -7,7 +7,7 @@ function getSessionCookieOptions() {
   return {
     httpOnly: true,
     secure: env.isProd,
-    sameSite: 'lax',
+    sameSite: env.isProd ? 'none' : 'lax',
     maxAge: 7 * 24 * 60 * 60 * 1000,
     path: '/'
   };
@@ -54,7 +54,7 @@ export const logout = asyncHandler(async (_req, res) => {
   res.clearCookie(env.COOKIE_NAME, {
     httpOnly: true,
     secure: env.isProd,
-    sameSite: 'lax',
+    sameSite: env.isProd ? 'none' : 'lax',
     path: '/'
   });
 
