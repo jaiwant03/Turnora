@@ -15,6 +15,7 @@ import {
   Ticket,
   Users
 } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import clinicDeskImg from '../assets/clinic-desk.jpg';
 import heroClinicImg from '../assets/hero-clinic.jpg';
@@ -23,6 +24,29 @@ import { AnimatedNumber } from '../components/AnimatedNumber';
 import { AppLayout } from '../layouts/AppLayout';
 
 export function LandingPage() {
+  const heroHeadingRef = useRef(null);
+  const [heroVisible, setHeroVisible] = useState(true);
+
+  useEffect(() => {
+    const node = heroHeadingRef.current;
+    if (!node || typeof IntersectionObserver === 'undefined') {
+      setHeroVisible(true);
+      return undefined;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          setHeroVisible(entry.isIntersecting);
+        }
+      },
+      { threshold: 0.2 }
+    );
+
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <AppLayout>
       {/* Hero Section */}
@@ -30,9 +54,15 @@ export function LandingPage() {
         <div className="container hero-grid">
           <div>
             <span className="badge badge-teal">SMARTER CLINIC QUEUE MANAGEMENT</span>
-            <h1 className="hero-title">
-              Your Time Matters.{' '}
-              <span className="hero-accent">Your Turn Is Closer.</span>
+            <h1 ref={heroHeadingRef} className="hero-title">
+              <span className={`hero-line ${heroVisible ? 'visible' : ''}`}>
+                Your Time Matters.
+              </span>
+              <span
+                className={`hero-line hero-line-delay hero-accent ${heroVisible ? 'visible' : ''}`}
+              >
+                Your Turn Is Closer.
+              </span>
             </h1>
             <p className="hero-subtitle">
               Skip crowded waiting rooms and uncertain waiting times. Join clinic queues digitally,
