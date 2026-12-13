@@ -16,6 +16,7 @@ import { Link } from 'react-router-dom';
 import clinicDeskImg from '../assets/clinic-desk.jpg';
 import heroClinicImg from '../assets/hero-clinic.jpg';
 import patientQueueImg from '../assets/patient-queue.jpg';
+import { AnimatedNumber } from '../components/AnimatedNumber';
 import { AppLayout } from '../layouts/AppLayout';
 
 export function LandingPage() {
@@ -128,19 +129,27 @@ export function LandingPage() {
               >
                 <div>
                   <div style={{ fontSize: '0.75rem', opacity: 0.85 }}>Token</div>
-                  <div style={{ fontSize: '1.65rem', fontWeight: 800 }}>#14</div>
+                  <div style={{ fontSize: '1.65rem', fontWeight: 800 }}>
+                    <AnimatedNumber value={14} prefix="#" />
+                  </div>
                 </div>
                 <div>
                   <div style={{ fontSize: '0.75rem', opacity: 0.85 }}>Position</div>
-                  <div style={{ fontSize: '1.15rem', fontWeight: 700 }}>#4</div>
+                  <div style={{ fontSize: '1.15rem', fontWeight: 700 }}>
+                    <AnimatedNumber value={4} prefix="#" />
+                  </div>
                 </div>
                 <div>
                   <div style={{ fontSize: '0.75rem', opacity: 0.85 }}>Ahead</div>
-                  <div style={{ fontSize: '1.15rem', fontWeight: 700 }}>3</div>
+                  <div style={{ fontSize: '1.15rem', fontWeight: 700 }}>
+                    <AnimatedNumber value={3} />
+                  </div>
                 </div>
                 <div>
                   <div style={{ fontSize: '0.75rem', opacity: 0.85 }}>Est. Wait</div>
-                  <div style={{ fontSize: '1.15rem', fontWeight: 700 }}>~30m</div>
+                  <div style={{ fontSize: '1.15rem', fontWeight: 700 }}>
+                    <AnimatedNumber value={30} prefix="~" suffix="m" />
+                  </div>
                 </div>
               </div>
             </div>
@@ -262,7 +271,9 @@ export function LandingPage() {
 
           <div className="grid-3">
             <div className="card card-interactive">
-              <span className="badge badge-teal">Step 1</span>
+              <span className="badge badge-teal">
+                Step <AnimatedNumber value={1} />
+              </span>
               <h3 style={{ marginTop: '0.9rem', fontSize: '1.15rem' }}>Find Your Clinic</h3>
               <p style={{ marginTop: '0.45rem', color: 'var(--text-secondary)', fontSize: '0.94rem' }}>
                 Browse registered clinics, check their address and average service pace, and see if
@@ -270,14 +281,18 @@ export function LandingPage() {
               </p>
             </div>
             <div className="card card-interactive">
-              <span className="badge badge-teal">Step 2</span>
+              <span className="badge badge-teal">
+                Step <AnimatedNumber value={2} />
+              </span>
               <h3 style={{ marginTop: '0.9rem', fontSize: '1.15rem' }}>Join Your Digital Queue</h3>
               <p style={{ marginTop: '0.45rem', color: 'var(--text-secondary)', fontSize: '0.94rem' }}>
                 Tap Join Queue to receive a unique sequential token tied to your verified account.
               </p>
             </div>
             <div className="card card-interactive">
-              <span className="badge badge-teal">Step 3</span>
+              <span className="badge badge-teal">
+                Step <AnimatedNumber value={3} />
+              </span>
               <h3 style={{ marginTop: '0.9rem', fontSize: '1.15rem' }}>Track Your Turn Live</h3>
               <p style={{ marginTop: '0.45rem', color: 'var(--text-secondary)', fontSize: '0.94rem' }}>
                 Watch people ahead and estimated wait time update live as the clinic desk calls and

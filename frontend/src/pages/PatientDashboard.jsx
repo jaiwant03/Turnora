@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import patientQueueImg from '../assets/patient-queue.jpg';
+import { AnimatedNumber } from '../components/AnimatedNumber';
 import { ConfirmModal } from '../components/ConfirmModal';
 import { EmptyState } from '../components/EmptyState';
 import { ErrorBanner } from '../components/ErrorBanner';
@@ -283,7 +284,7 @@ export function PatientDashboard() {
                               {token.clinicId?.name || 'Clinic'}
                             </div>
                             <div className="token-number-hero" style={{ marginTop: '0.3rem', color: '#FFFFFF' }}>
-                              #{token.tokenNumber}
+                              <AnimatedNumber value={token.tokenNumber} prefix="#" />
                             </div>
                           </div>
                           <div
@@ -345,13 +346,19 @@ export function PatientDashboard() {
                           <div>
                             <div style={{ fontSize: '0.78rem', opacity: 0.85 }}>Queue Position</div>
                             <div style={{ fontWeight: 800, fontSize: '1.2rem' }}>
-                              {token.queuePosition === 0 ? 'Now' : `#${token.queuePosition ?? '—'}`}
+                              {token.queuePosition === 0 ? (
+                                'Now'
+                              ) : token.queuePosition != null ? (
+                                <AnimatedNumber value={token.queuePosition} prefix="#" />
+                              ) : (
+                                '—'
+                              )}
                             </div>
                           </div>
                           <div>
                             <div style={{ fontSize: '0.78rem', opacity: 0.85 }}>People Ahead</div>
                             <div style={{ fontWeight: 800, fontSize: '1.2rem' }}>
-                              {token.peopleAhead}
+                              <AnimatedNumber value={token.peopleAhead} />
                             </div>
                           </div>
                           <div>

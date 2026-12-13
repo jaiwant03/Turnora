@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import clinicDeskImg from '../assets/clinic-desk.jpg';
+import { AnimatedNumber } from '../components/AnimatedNumber';
 import { ConfirmModal } from '../components/ConfirmModal';
 import { EmptyState } from '../components/EmptyState';
 import { ErrorBanner } from '../components/ErrorBanner';
@@ -552,16 +553,24 @@ export function ClinicDeskPage() {
                     <div className="card">
                       <div className="stat-label">Currently Active Token</div>
                       <div className="stat-value" style={{ color: 'var(--teal-primary)' }}>
-                        {currentToken ? `#${currentToken.tokenNumber}` : 'None'}
+                        {currentToken ? (
+                          <AnimatedNumber value={currentToken.tokenNumber} prefix="#" />
+                        ) : (
+                          'None'
+                        )}
                       </div>
                     </div>
                     <div className="card">
                       <div className="stat-label">Waiting Patients</div>
-                      <div className="stat-value">{stats.waitingCount}</div>
+                      <div className="stat-value">
+                        <AnimatedNumber value={stats.waitingCount} />
+                      </div>
                     </div>
                     <div className="card">
                       <div className="stat-label">Completed Today</div>
-                      <div className="stat-value">{stats.completedCount}</div>
+                      <div className="stat-value">
+                        <AnimatedNumber value={stats.completedCount} />
+                      </div>
                     </div>
                   </div>
 
