@@ -703,31 +703,26 @@ export function LandingPage() {
 
           {/* Wide Horizontal Split: Smart Clinic Operations + Simple Patient Experience */}
           <div className="comparison-split" style={{ background: '#FFFFFF' }}>
-            <div style={{ padding: '1.75rem 2rem', display: 'flex', gap: '1rem', alignItems: 'flex-start' }}>
-              <Stethoscope size={24} color="var(--teal-primary)" style={{ marginTop: '3px', flexShrink: 0 }} />
-              <div>
-                <h3 style={{ fontSize: '1.12rem' }}>Smart Clinic Operations</h3>
-                <p style={{ color: 'var(--text-secondary)', fontSize: '0.92rem', marginTop: '0.35rem' }}>
-                  Give clinic staff an organized interface to manage patient queues.
-                </p>
+            <div className="comparison-pane-muted" style={{ background: '#FFFFFF' }}>
+              <div style={{ display: 'flex', gap: '1rem', alignItems: 'flex-start' }}>
+                <Stethoscope size={24} color="var(--teal-primary)" style={{ marginTop: '3px', flexShrink: 0 }} />
+                <div>
+                  <h3 style={{ fontSize: '1.12rem' }}>Smart Clinic Operations</h3>
+                  <p style={{ color: 'var(--text-secondary)', fontSize: '0.92rem', marginTop: '0.35rem' }}>
+                    Give clinic staff an organized interface to manage patient queues.
+                  </p>
+                </div>
               </div>
             </div>
-            <div
-              style={{
-                padding: '1.75rem 2rem',
-                display: 'flex',
-                gap: '1rem',
-                alignItems: 'flex-start',
-                borderLeft: '1px solid var(--border-subtle)',
-                background: 'var(--bg-soft)'
-              }}
-            >
-              <Smartphone size={24} color="var(--teal-primary)" style={{ marginTop: '3px', flexShrink: 0 }} />
-              <div>
-                <h3 style={{ fontSize: '1.12rem' }}>Simple Patient Experience</h3>
-                <p style={{ color: 'var(--text-secondary)', fontSize: '0.92rem', marginTop: '0.35rem' }}>
-                  Access essential queue information through an intuitive interface.
-                </p>
+            <div className="comparison-pane-teal">
+              <div style={{ display: 'flex', gap: '1rem', alignItems: 'flex-start' }}>
+                <Smartphone size={24} color="var(--teal-primary)" style={{ marginTop: '3px', flexShrink: 0 }} />
+                <div>
+                  <h3 style={{ fontSize: '1.12rem' }}>Simple Patient Experience</h3>
+                  <p style={{ color: 'var(--text-secondary)', fontSize: '0.92rem', marginTop: '0.35rem' }}>
+                    Access essential queue information through an intuitive interface.
+                  </p>
+                </div>
               </div>
             </div>
           </div>
