@@ -1,6 +1,8 @@
 # TURNORA — Live Queue Management Platform
 
 **GitHub Repository:** https://github.com/jaiwant03/Turnora  
+**Live Frontend (Vercel):** https://turnora-eta.vercel.app  
+**Live Backend (Render):** https://turnora.onrender.com  
 **Demonstration Video:** `[Add Loom / YouTube / Drive demo link here]`
 
 ---
@@ -15,8 +17,8 @@ Small clinics often rely on paper lists or verbal call-outs, leaving patients un
 
 ## 2. Features and Functionality
 
-- **Animated Splash & Landing Experience:** 5-second SVG/CSS logo intro shown once per browser session (`/`), followed by a responsive landing page (`/home`).
-- **Google Sign-In & Role-Based Onboarding:** `@react-oauth/google` on the frontend with server-side ID token verification (`google-auth-library`), HTTP-only JWT session cookies, and first-time role selection (`PATIENT` or `CLINIC_OWNER`).
+- **Animated Splash & Light-Theme Landing Experience:** 5-second emerald-to-teal ECG splash intro shown once per browser session (`/`), followed by a full-width light-theme healthcare landing page (`/home`) featuring a fixed scroll-spy navbar, staggered hero heading animation, scroll-triggered count-up numbers (`AnimatedNumber`), editorial/asymmetric problem comparison, 5-step connected patient journey timeline, clinic staff workflow, and responsible data-handling overview.
+- **Full-Bleed Google Sign-In & Role-Based Onboarding:** `@react-oauth/google` split-screen auth pages (`/login`, `/signup`, `/onboarding`) with server-side ID token verification (`google-auth-library`), `SameSite=None; Secure` HTTP-only JWT session cookies over HTTPS, and first-time role selection (`PATIENT` or `CLINIC_OWNER`).
 - **Patient Portal (`/patient`):**
   - Search and browse registered clinics with live queue status (`OPEN`, `PAUSED`, `CLOSED`).
   - Join an active queue to receive an atomically allocated sequential digital token.
@@ -62,6 +64,7 @@ Small clinics often rely on paper lists or verbal call-outs, leaving patients un
 +-------------------------------------------------------------------+
 ```
 
+- **Deployment & Cross-Origin Proxy:** `frontend/vercel.json` proxies `/api/*` to the Render backend (`https://turnora.onrender.com/api/*`) for first-party cookie persistence alongside SPA route rewrites.
 - **Database Collections:** `users` (Google identity & role), `clinics` (clinic profile & average service minutes), `queuesessions` (daily `OPEN` / `PAUSED` / `CLOSED` state & atomic `nextTokenNumber`), and `queuetokens` (sequential tokens with `WAITING`, `CALLED`, `SERVING`, `COMPLETED`, `SKIPPED`, `CANCELLED` lifecycle).
 - **API Endpoints:** `/api/health`, `/api/auth/*` (`google`, `me`, `logout`), `/api/clinics` (`GET`, `POST`, `PATCH`, `DELETE`), `/api/queues` (`POST /`, `POST /join`, `GET /clinic/:clinicId`, `GET /:id`, `POST /:id/next|pause|resume|close`), and `/api/tokens` (`GET /my`, `PATCH /:id/status`, `POST /:id/leave`).
 
@@ -91,9 +94,9 @@ Copy `backend/.env.example` → `backend/.env` and `frontend/.env.example` → `
 
 ### Google OAuth Setup
 1. In Google Cloud Console, configure the **OAuth consent screen** and create a **Web application** OAuth Client ID.
-2. Add **Authorized JavaScript origins**: `http://localhost:5173` (and `http://127.0.0.1:5173`).
-3. Add **Authorized redirect URIs** (optional): `http://localhost:5000/api/auth/google/callback`.
-4. Set the Client ID in both `backend/.env` (`GOOGLE_CLIENT_ID`) and `frontend/.env` (`VITE_GOOGLE_CLIENT_ID`).
+2. Add **Authorized JavaScript origins**: `http://localhost:5173` (local) and `https://turnora-eta.vercel.app` (production).
+3. Add **Authorized redirect URIs** (optional): `http://localhost:5000/api/auth/google/callback` and `https://turnora.onrender.com/api/auth/google/callback`.
+4. Set the Client ID in both `backend/.env` (`GOOGLE_CLIENT_ID`) and `frontend/.env` (`VITE_GOOGLE_CLIENT_ID`). For Vercel production, set `VITE_API_BASE_URL=/api` (Config) to use the `vercel.json` proxy.
 
 ---
 
@@ -138,7 +141,7 @@ Place captured application screenshots in `screenshots/` before final submission
 ## 8. AI Development Experience
 
 - **Code0 VS Code Extension (`frigga.code0`):** Installed in VS Code for assisting with application understanding, component/API review, database integration checks, debugging, and test verification (see the 5 specific Code0 tasks in Section 9 below once completed in VS Code).
-- **Antigravity:** Used during project scaffolding, full-stack MERN + Socket.IO implementation, CORS/environment debugging, `DELETE /api/clinics/:id` CRUD completion, and running automated Vitest, Supertest, React Testing Library, and Vite production build checks.
+- **Antigravity:** Used during project scaffolding, full-stack MERN + Socket.IO implementation, CORS/Vercel-Render cross-site cookie debugging (`vercel.json` proxy & `SameSite=None; Secure`), `DELETE /api/clinics/:id` CRUD completion, the light-theme healthcare UI/UX transformation (custom illustrations, `AnimatedNumber`, scroll-spy navbar, staggered hero reveal, distinct landing-page section layouts), and running automated Vitest, Supertest, React Testing Library, and Vite production build checks.
 
 ---
 
