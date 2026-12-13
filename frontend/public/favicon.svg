@@ -1,0 +1,13 @@
+<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="turnoraFavGrad" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#087C70" />
+      <stop offset="55%" stop-color="#079B87" />
+      <stop offset="100%" stop-color="#20B486" />
+    </linearGradient>
+  </defs>
+  <rect width="48" height="48" rx="14" fill="url(#turnoraFavGrad)" />
+  <circle cx="24" cy="24" r="13" stroke="rgba(255,255,255,0.45)" stroke-width="2.2" stroke-dasharray="56 22" />
+  <path d="M17 18H31M24 18V32" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" />
+  <circle cx="32.5" cy="30.5" r="3" fill="#FFFFFF" />
+</svg>
