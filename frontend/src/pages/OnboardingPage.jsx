@@ -243,13 +243,14 @@ export function OnboardingPage() {
                   ) : submitting ? (
                     <LoadingSpinner message="Creating your account..." />
                   ) : (
-                    <div style={{ display: 'flex', justifyContent: 'center', padding: '0.5rem 0' }}>
+                    <div style={{ display: 'flex', justifyContent: 'center', padding: '0.75rem 0' }}>
                       <GoogleLogin
                         onSuccess={handleDirectGoogleSignup}
                         onError={() => setError('Google sign-up was cancelled or failed.')}
                         theme="outline"
                         size="large"
                         shape="pill"
+                        width="400"
                         text="signup_with"
                       />
                     </div>

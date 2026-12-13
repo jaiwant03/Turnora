@@ -119,6 +119,7 @@ export function LoginPage() {
                     theme="outline"
                     size="large"
                     shape="pill"
+                    width="400"
                     text="signin_with"
                   />
                   <div
