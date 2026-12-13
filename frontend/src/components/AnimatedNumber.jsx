@@ -38,9 +38,14 @@ export function AnimatedNumber({
 
     const observer = new IntersectionObserver(
       (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          setHasStarted(true);
-          observer.disconnect();
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setDisplayValue(0);
+            setHasStarted(true);
+          } else {
+            setHasStarted(false);
+            setDisplayValue(0);
+          }
         }
       },
       { threshold: 0.15 }
