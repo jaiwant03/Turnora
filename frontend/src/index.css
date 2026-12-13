@@ -863,37 +863,42 @@ select {
 
 /* Auth Split Layout */
 .auth-shell {
-  padding: 2.5rem 0 4rem;
-  background: var(--bg-secondary);
-  min-height: calc(100svh - 140px);
+  padding: 0;
+  background: #ffffff;
+  min-height: calc(100svh - 73px);
   display: flex;
-  align-items: center;
+  align-items: stretch;
 }
 
 .auth-split {
   display: grid;
   grid-template-columns: 1fr 1fr;
+  width: 100%;
+  min-height: calc(100svh - 73px);
   background: #ffffff;
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-xl);
-  box-shadow: var(--shadow-card);
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
   overflow: hidden;
 }
 
 .auth-visual-pane {
   background: linear-gradient(160deg, var(--bg-soft) 0%, #e1f2eb 100%);
-  padding: 2.5rem;
+  padding: 2.25rem clamp(1.5rem, 4vw, 3.5rem);
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 1.25rem;
+  gap: 1rem;
 }
 
 .auth-form-pane {
-  padding: 2.5rem;
+  padding: 2.25rem clamp(1.5rem, 4vw, 3.5rem);
   display: flex;
   flex-direction: column;
   justify-content: center;
+  max-width: 580px;
+  width: 100%;
+  margin: 0 auto;
 }
 
 /* Patient & Clinic Operational Shells */

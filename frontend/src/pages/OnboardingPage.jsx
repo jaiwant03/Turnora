@@ -85,29 +85,27 @@ export function OnboardingPage() {
   return (
     <AppLayout>
       <div className="auth-shell">
-        <div className="container">
-          <div className="auth-split">
-            <div className="auth-visual-pane">
-              <TurnoraLogo size={36} variant="light" />
-              <span className="badge badge-teal" style={{ width: 'fit-content' }}>
-                {onboardingState ? 'Step 2 of 2 • Confirm Profile' : 'Quick Setup'}
-              </span>
-              <h2 style={{ fontSize: '1.65rem' }}>
-                Set up your TURNORA account in seconds.
-              </h2>
-              <p style={{ color: 'var(--text-secondary)', fontSize: '0.94rem' }}>
-                Choose whether you are visiting a clinic or managing patient queues. Returning users
-                sign in automatically.
-              </p>
-              <img
-                src={heroClinicImg}
-                alt="Modern clinic reception with digital queue check-in"
-                className="blend-illustration"
-                style={{ marginTop: '0.35rem' }}
-              />
-            </div>
+        <div className="auth-split">
+          <div className="auth-visual-pane">
+            <span className="badge badge-teal" style={{ width: 'fit-content' }}>
+              {onboardingState ? 'Step 2 of 2 • Confirm Profile' : 'Quick Setup'}
+            </span>
+            <h2 style={{ fontSize: '1.75rem' }}>
+              Set up your TURNORA account in seconds.
+            </h2>
+            <p style={{ color: 'var(--text-secondary)', fontSize: '0.96rem', maxWidth: '46ch' }}>
+              Choose whether you are visiting a clinic or managing patient queues. Returning users
+              sign in automatically.
+            </p>
+            <img
+              src={heroClinicImg}
+              alt="Modern clinic reception with digital queue check-in"
+              className="blend-illustration"
+              style={{ maxHeight: '340px', width: '100%', objectFit: 'contain', marginTop: '0.25rem' }}
+            />
+          </div>
 
-            <div className="auth-form-pane">
+          <div className="auth-form-pane">
               <div style={{ marginBottom: '1.25rem' }}>
                 <h1 style={{ fontSize: '1.75rem' }}>
                   {onboardingState ? 'Complete Your Profile' : 'Get Started with TURNORA'}
@@ -272,7 +270,6 @@ export function OnboardingPage() {
                   Sign in
                 </Link>
               </p>
-            </div>
           </div>
         </div>
       </div>

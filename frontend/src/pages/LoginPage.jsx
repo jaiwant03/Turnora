@@ -61,26 +61,27 @@ export function LoginPage() {
   return (
     <AppLayout>
       <div className="auth-shell">
-        <div className="container">
-          <div className="auth-split">
-            <div className="auth-visual-pane">
-              <TurnoraLogo size={36} variant="light" />
-              <h2 style={{ fontSize: '1.65rem', marginTop: '0.25rem' }}>
-                Welcome back to calmer clinic visits.
-              </h2>
-              <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem' }}>
-                Access your live patient queue token or manage your clinic&apos;s daily queue desk
-                in real time.
-              </p>
-              <img
-                src={patientQueueImg}
-                alt="Patient comfortably tracking their digital queue token on a smartphone"
-                className="blend-illustration"
-                style={{ marginTop: '0.5rem' }}
-              />
-            </div>
+        <div className="auth-split">
+          <div className="auth-visual-pane">
+            <span className="badge badge-teal" style={{ width: 'fit-content' }}>
+              Patient &amp; Clinic Access
+            </span>
+            <h2 style={{ fontSize: '1.75rem' }}>
+              Welcome back to calmer clinic visits.
+            </h2>
+            <p style={{ color: 'var(--text-secondary)', fontSize: '0.96rem', maxWidth: '46ch' }}>
+              Access your live patient queue token or manage your clinic&apos;s daily queue desk
+              in real time.
+            </p>
+            <img
+              src={patientQueueImg}
+              alt="Patient comfortably tracking their digital queue token on a smartphone"
+              className="blend-illustration"
+              style={{ maxHeight: '340px', width: '100%', objectFit: 'contain', marginTop: '0.25rem' }}
+            />
+          </div>
 
-            <div className="auth-form-pane">
+          <div className="auth-form-pane">
               <div style={{ marginBottom: '1.5rem' }}>
                 <span className="badge badge-teal">Sign In</span>
                 <h1 style={{ fontSize: '1.85rem', marginTop: '0.7rem' }}>Sign in to TURNORA</h1>
@@ -148,7 +149,6 @@ export function LoginPage() {
                   Create an account
                 </Link>
               </p>
-            </div>
           </div>
         </div>
       </div>
