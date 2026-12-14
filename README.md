@@ -179,6 +179,8 @@ npm run build
 
 The **Code0** VS Code extension (`frigga.code0`) is configured in the workspace for assisting across the core TURNORA development areas (review and confirm each item against your own VS Code Code0 sessions before final submission):
 
+### Specific Code0 Development Activities
+
 1. **Workspace Foundation & Architecture:** Reviewing the split `frontend/` (React + Vite) and `backend/` (Express + Mongoose + Socket.IO) structure, route mounting in `app.js`, and Vercel `/api` proxy configuration in `vercel.json`. I verified the `GET /api/health` endpoint and Vite production build (`npm run build`).
 2. **Google Authentication & Role Guards:** Inspecting `authService.js` (`OAuth2Client.verifyIdToken`), `authController.js` (`SameSite=None; Secure` HTTP-only JWT cookies), `requireRole` middleware, Origin CSRF checks, and `auth.test.js`. I verified all 6 authentication tests and Zod environment validation.
 3. **MongoDB Schemas & Queue Lifecycle:** Reviewing `Clinic`, `QueueSession`, and `QueueToken` Mongoose models, partial unique indexes, atomic `nextTokenNumber` allocation in `queueService.js`, state-transition rules in `tokenService.js`, and `clinics.test.js` / `queues.test.js` / `tokens.test.js`. I verified all 12 clinic, queue, and token tests including concurrent joins.
